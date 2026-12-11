@@ -30,7 +30,10 @@ godot --headless --path . --script res://tools/setup_input_map.gd   # régénèr
 ./tools/capture.sh <phase>   # captures réelles (Xvfb + OpenGL) → docs/captures/<phase>/ + index.html
 ```
 
-CI GitHub (`.github/workflows/ci.yml`) : analyse des scripts + tests GUT à chaque push (export web et navigateur : en local).
+CI GitHub (`.github/workflows/ci.yml`) : analyse des scripts + tests GUT à chaque push.
+Publication (`.github/workflows/pages.yml`) : export Web à chaque push sur `main` → GitHub Pages
+(https://eliasschmitz29-dev.github.io/TEMPS-MORT/). Modèle Web récupéré seul via `tools/fetch_web_template.py`.
+Test navigateur : en local.
 
 Installation de l'outillage (conteneur Linux) : voir `README.md` § « Installer l'environnement ».
 
