@@ -20,3 +20,9 @@ pour le projet, sauf ce qui est listé ci-dessous.
 
 Aucun pour l'instant. Les sons seront synthétisés par `tools/gen_sfx.py` (phase 6). Toute ressource CC0
 éventuelle sera listée ici avec sa source.
+
+## Images fournies par le producteur
+
+| Fichier | Source | Utilisation |
+|---|---|---|
+| `assets/ui/game_over.webp` (1536 × 1024) | Fournie par le producteur du projet (2026-12-11) | Fond de l'écran GAME OVER |

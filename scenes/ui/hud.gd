@@ -18,6 +18,9 @@ const GAME_OVER_IMAGES: PackedStringArray = [
 const GAME_OVER_SCRIM: Color = Color(0.0, 0.02, 0.05, 0.35)
 const GAME_OVER_FALLBACK: Color = Color(0.02, 0.04, 0.08, 0.92)
 const TITLE_OUTLINE: int = 14
+const SUBTITLE_OUTLINE: int = 6
+## Avec l'image, le texte descend dans le tiers inférieur pour laisser le crâne visible.
+const GAME_OVER_TEXT_DROP: float = 470.0
 
 var _crosshair: Crosshair
 var _panel: ColorRect
@@ -25,6 +28,7 @@ var _title: Label
 var _subtitle: Label
 var _game_over_image: TextureRect
 var _scrim: ColorRect
+var _spacer: Control
 
 
 func _ready() -> void:
@@ -55,6 +59,9 @@ func _ready() -> void:
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel.add_child(box)
+	_spacer = Control.new()
+	_spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(_spacer)
 	_title = _make_label(64, INK)
 	_subtitle = _make_label(20, INK)
 	box.add_child(_title)
@@ -68,7 +75,10 @@ func show_screen(screen: Screen) -> void:
 	var has_image := _game_over_image.texture != null
 	_game_over_image.visible = screen == Screen.DEAD and has_image
 	_scrim.visible = screen == Screen.DEAD and has_image
+	_spacer.custom_minimum_size.y = GAME_OVER_TEXT_DROP if screen == Screen.DEAD and has_image else 0.0
 	_title.add_theme_constant_override(&"outline_size", TITLE_OUTLINE if screen == Screen.DEAD else 0)
+	_subtitle.add_theme_constant_override(&"outline_size", SUBTITLE_OUTLINE if screen == Screen.DEAD else 0)
+	_subtitle.add_theme_color_override(&"font_outline_color", Color(0, 0, 0, 0.9))
 	match screen:
 		Screen.START:
 			_panel.color = PAPER
