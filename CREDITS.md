@@ -25,4 +25,4 @@ Aucun pour l'instant. Les sons seront synthétisés par `tools/gen_sfx.py` (phas
 
 | Fichier | Source | Utilisation |
 |---|---|---|
-| `assets/ui/game_over.webp` (1536 × 1024) | Fournie par le producteur du projet (2026-12-11) | Fond de l'écran GAME OVER |
+| `assets/ui/game_over.webp` (1672 × 941, remplacée le 2026-12-11) | Fournie par le producteur du projet (2026-12-11) | Fond de l'écran GAME OVER |

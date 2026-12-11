@@ -6,5 +6,5 @@ Si un fichier manque, l'écran s'affiche sur un fond uni : le jeu ne casse pas.
 
 | Fichier | Écran | Remarque |
 |---|---|---|
-| `game_over.*` | GAME OVER (mort du joueur) | Titre « GAME OVER » + consigne dans le tiers inférieur |
+| `game_over.*` | GAME OVER (mort du joueur) | L'image porte le texte « GAME OVER » : seul « R ou clic pour recommencer » est ajouté, en bas |
 | `title.*` | Accueil (« Cliquer pour jouer ») | L'image porte le logo : le titre texte est masqué |

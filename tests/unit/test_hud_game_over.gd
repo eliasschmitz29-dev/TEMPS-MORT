@@ -13,7 +13,8 @@ func before_each() -> void:
 func test_dead_screen_title_is_game_over() -> void:
 	_hud.show_screen(Hud.Screen.DEAD)
 	assert_eq(_hud.current_title(), "GAME OVER")
-	assert_true(_hud.is_title_shown())
+	# L'illustration porte le texte « GAME OVER » : le titre écrit ne s'affiche que sans elle.
+	assert_eq(_hud.is_title_shown(), Hud.load_screen_texture(Hud.Screen.DEAD) == null)
 
 
 func test_dead_image_follows_file_presence() -> void:

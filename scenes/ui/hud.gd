@@ -24,6 +24,8 @@ const TITLE_OUTLINE: int = 14
 const SUBTITLE_OUTLINE: int = 6
 ## Sur une image, le texte descend dans le tiers inférieur pour laisser l'illustration visible.
 const TEXT_DROP_ON_IMAGE: float = 470.0
+## Quand l'image porte elle-même son titre, la consigne seule descend tout en bas de l'écran.
+const TEXT_DROP_CAPTION_ONLY: float = 610.0
 
 var _crosshair: Crosshair
 var _panel: ColorRect
@@ -107,7 +109,11 @@ func show_screen(screen: Screen) -> void:
 			_panel.color = Color.TRANSPARENT if on_image else DARK_FALLBACK
 			_title.add_theme_color_override(&"font_color", DANGER)
 			_title.text = "GAME OVER"
+			# L'illustration de GAME OVER porte déjà le texte : pas de titre en double.
+			_title.visible = not on_image
 			_subtitle.text = "R ou clic pour recommencer"
+	if on_image and not _title.visible:
+		_spacer.custom_minimum_size.y = TEXT_DROP_CAPTION_ONLY
 
 
 func current_title() -> String:
