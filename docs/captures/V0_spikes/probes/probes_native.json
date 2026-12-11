@@ -1,0 +1,261 @@
+{
+	"adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+	"godot": "4.8-stable (official)",
+	"platform": "linux",
+	"results": [
+		{
+			"changed_px": 0.0,
+			"diff": 0.0,
+			"draw_calls_off": 38,
+			"draw_calls_on": 38,
+			"name": "control_noop_a",
+			"visible": false
+		},
+		{
+			"changed_px": 0.93898,
+			"diff": 0.05501,
+			"draw_calls_off": 38,
+			"draw_calls_on": 38,
+			"name": "lightmap_gi",
+			"visible": true
+		},
+		{
+			"changed_px": 0.0455,
+			"diff": 0.00848,
+			"draw_calls_off": 38,
+			"draw_calls_on": 38,
+			"name": "glow",
+			"visible": true
+		},
+		{
+			"changed_px": 0.14922,
+			"diff": 0.01141,
+			"draw_calls_off": 38,
+			"draw_calls_on": 38,
+			"name": "tonemap_filmic",
+			"visible": true
+		},
+		{
+			"changed_px": 0.99599,
+			"diff": 0.04725,
+			"draw_calls_off": 38,
+			"draw_calls_on": 38,
+			"name": "tonemap_aces",
+			"visible": true
+		},
+		{
+			"changed_px": 0.92287,
+			"diff": 0.02791,
+			"draw_calls_off": 38,
+			"draw_calls_on": 38,
+			"name": "tonemap_agx",
+			"visible": true
+		},
+		{
+			"changed_px": 1.0,
+			"diff": 0.12142,
+			"draw_calls_off": 38,
+			"draw_calls_on": 38,
+			"name": "fog_depth",
+			"visible": true
+		},
+		{
+			"changed_px": 0.39001,
+			"diff": 0.04015,
+			"draw_calls_off": 38,
+			"draw_calls_on": 38,
+			"name": "fog_height",
+			"visible": true
+		},
+		{
+			"changed_px": 0.0,
+			"diff": 0.0,
+			"draw_calls_off": 38,
+			"draw_calls_on": 38,
+			"name": "volumetric_fog",
+			"visible": false
+		},
+		{
+			"changed_px": 0.00728,
+			"diff": 0.00045,
+			"draw_calls_off": 38,
+			"draw_calls_on": 38,
+			"name": "ssao",
+			"visible": true
+		},
+		{
+			"changed_px": 0.0,
+			"diff": 0.0,
+			"draw_calls_off": 38,
+			"draw_calls_on": 38,
+			"name": "ssil",
+			"visible": false
+		},
+		{
+			"changed_px": 0.0,
+			"diff": 0.0,
+			"draw_calls_off": 38,
+			"draw_calls_on": 38,
+			"name": "ssr",
+			"visible": false
+		},
+		{
+			"changed_px": 0.0,
+			"diff": 0.0,
+			"draw_calls_off": 38,
+			"draw_calls_on": 38,
+			"name": "sdfgi",
+			"visible": false
+		},
+		{
+			"changed_px": 0.99557,
+			"diff": 0.09748,
+			"draw_calls_off": 38,
+			"draw_calls_on": 38,
+			"name": "adjustments_bcs",
+			"visible": true
+		},
+		{
+			"changed_px": 0.99781,
+			"diff": 0.19435,
+			"draw_calls_off": 38,
+			"draw_calls_on": 38,
+			"name": "color_lut_3d",
+			"visible": true
+		},
+		{
+			"changed_px": 0.0,
+			"diff": 0.0,
+			"draw_calls_off": 29,
+			"draw_calls_on": 29,
+			"name": "control_noop_b",
+			"visible": false
+		},
+		{
+			"changed_px": 0.00229,
+			"diff": 0.0002,
+			"draw_calls_off": 29,
+			"draw_calls_on": 29,
+			"name": "msaa_4x",
+			"visible": true
+		},
+		{
+			"changed_px": 0.0,
+			"diff": 0.0,
+			"draw_calls_off": 29,
+			"draw_calls_on": 29,
+			"name": "fxaa",
+			"visible": false
+		},
+		{
+			"changed_px": 0.0,
+			"diff": 0.0,
+			"draw_calls_off": 29,
+			"draw_calls_on": 29,
+			"name": "smaa",
+			"visible": false
+		},
+		{
+			"changed_px": 0.0,
+			"diff": 0.0,
+			"draw_calls_off": 29,
+			"draw_calls_on": 29,
+			"name": "taa",
+			"visible": false
+		},
+		{
+			"changed_px": 0.01368,
+			"diff": 0.00115,
+			"draw_calls_off": 29,
+			"draw_calls_on": 29,
+			"name": "scale_3d_half",
+			"visible": true
+		},
+		{
+			"changed_px": 0.0169,
+			"diff": 0.01217,
+			"draw_calls_off": 40,
+			"draw_calls_on": 39,
+			"name": "screen_texture",
+			"visible": true
+		},
+		{
+			"changed_px": 0.0169,
+			"diff": 0.00445,
+			"draw_calls_off": 40,
+			"draw_calls_on": 39,
+			"name": "depth_texture",
+			"visible": true
+		},
+		{
+			"changed_px": 0.05066,
+			"diff": 0.00735,
+			"draw_calls_off": 43,
+			"draw_calls_on": 43,
+			"name": "refraction_material",
+			"visible": true
+		},
+		{
+			"changed_px": 0.019,
+			"diff": 0.00275,
+			"draw_calls_off": 40,
+			"draw_calls_on": 40,
+			"name": "decal",
+			"visible": true
+		},
+		{
+			"changed_px": 0.0,
+			"diff": 0.0,
+			"draw_calls_off": 22,
+			"draw_calls_on": 22,
+			"name": "reflection_probe",
+			"visible": false
+		},
+		{
+			"changed_px": 0.09736,
+			"diff": 0.00743,
+			"draw_calls_off": 40,
+			"draw_calls_on": 47,
+			"name": "spot_shadow",
+			"visible": true
+		},
+		{
+			"changed_px": 0.14465,
+			"diff": 0.01858,
+			"draw_calls_off": 40,
+			"draw_calls_on": 42,
+			"name": "multimesh_400",
+			"visible": true
+		},
+		{
+			"changed_px": 0.00975,
+			"diff": 0.00183,
+			"draw_calls_off": 40,
+			"draw_calls_on": 42,
+			"name": "cpu_particles",
+			"visible": true
+		},
+		{
+			"changed_px": 0.00984,
+			"diff": 0.00144,
+			"draw_calls_off": 40,
+			"draw_calls_on": 43,
+			"name": "gpu_particles",
+			"visible": true
+		},
+		{
+			"changed_px": 0.0945,
+			"diff": 0.02,
+			"draw_calls_off": 29,
+			"draw_calls_on": 29,
+			"name": "panorama_sky",
+			"visible": true
+		},
+		{
+			"detail": "pack=true texte=pack OK scène=true en 9 ms",
+			"diff": 0.0,
+			"name": "resource_pack_on_demand",
+			"visible": true
+		}
+	]
+}
