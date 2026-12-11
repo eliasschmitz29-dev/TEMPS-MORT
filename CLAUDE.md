@@ -18,7 +18,7 @@ Docs vivantes : `docs/GDD.md` (design), `docs/ROADMAP.md` (tâches/statut), `doc
 
 ```bash
 ./tools/verify.sh            # TOUT : analyse des scripts + tests + export web + test navigateur
-./tools/check_scripts.sh     # analyse statique de tous les .gd (hors addons)
+./tools/check_scripts.sh     # analyse statique de tous les .gd (hors addons), autoloads compris
 ./tools/run_tests.sh         # suite GUT headless (args GUT acceptés, ex. -gselect=test_time)
 ./tools/export_web.sh        # export release Web → build/web/ + poids
 node tools/web_smoke_test.cjs   # (NODE_PATH=$(npm root -g)) ouvre build/web dans Chromium, vérifie la console
@@ -39,10 +39,18 @@ Installation de l'outillage (conteneur Linux) : voir `README.md` § « Installer
 - Pooling pour projectiles, éclats, douilles, VFX.
 - Groupes : `enemies`, `pickups`, `projectiles`, `breakables`.
 - Fichiers en `snake_case`, classes en `PascalCase`, signaux au passé (`shattered`, `weapon_dropped`).
+- Limite connue de l'analyse statique : un membre inexistant appelé sur un autoload
+  (`TimeManager.inexistant`) n'est détecté qu'à l'exécution → couvrir par les tests.
 - Godot n'écrit pas dans `project.godot` les réglages laissés à leur valeur par défaut (ex. 60 ticks
   physiques/s, 8 pas max par image). Leur absence dans le fichier est normale.
 
 ## Architecture du temps (décision clé, voir GDD §3.3)
+
+- `TimeManager.active` est faux hors niveau (menus : temps normal). Le niveau appelle
+  `begin_level()` (fige le temps) et `end_level()`. Les tests créent leur propre instance
+  avec `drives_engine = false`.
+- API joueur : `report_player_state(move_intensity, look_speed, airborne)` à chaque tick ;
+  actions : `burst(duree_reelle, echelle)` ; mort : `cut_on_death()`.
 
 - Autoload `TimeManager` = **unique source de vérité** ; il pilote `Engine.time_scale`.
 - Le monde (physique, RigidBody3D, animations, particules) ralentit automatiquement.
