@@ -1,0 +1,14 @@
+# Cache et imports Godot (régénérés)
+.godot/
+*.translation
+# Builds
+build/
+# Sorties de test
+tests/reports/
+# Outils
+node_modules/
+__pycache__/
+*.pyc
+# OS
+.DS_Store
+Thumbs.db
