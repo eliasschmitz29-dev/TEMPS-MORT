@@ -2,6 +2,14 @@
 
 Journal daté des décisions et des problèmes résolus. Le plus récent en haut.
 
+## 2026-12-11 · CI GitHub et remise à jour des docs
+
+- CI GitHub Actions ajoutée : Godot 4.8-stable téléchargé (mis en cache), puis `check_scripts.sh` et `run_tests.sh`,
+  rapport JUnit publié. Vérifié en local sur un clone propre : 56/56 tests ; un test qui échoue ou un script non typé
+  fait bien échouer l'étape. L'export web et le test navigateur restent dans `verify.sh` (local).
+- README et ROADMAP réalignés sur l'état réel (V0.3 à V0.6 faits, V0.7 à V0.10 vérifiés en natif seulement).
+- Retrait de `tests/unit/test_zz_probe.gd.uid`, orphelin.
+
 ## 2026-12-11 · Version 2 « La claque visuelle » : démarrage de la phase V0
 
 - Prompt V2 reçu : DA nuit « béton, laiton et heure bleue », 20 niveaux uniques, arsenal élargi,

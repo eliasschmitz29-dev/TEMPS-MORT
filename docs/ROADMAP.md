@@ -104,16 +104,17 @@ MESURER → RAPPORTER → attendre le « OK phase suivante ».
 |---|---|---|
 | V0.1 | Docs à jour pour la V2 (CLAUDE.md, GDD, ROADMAP, DEVLOG) | 🔄 |
 | V0.2 | Rendu réel hors headless : Godot sous Xvfb (OpenGL 4.5, llvmpipe) | ✅ vérifié |
-| V0.3 | `tools/capture_shots.gd` : points `Shot_*` → `docs/captures/<phase>/<niveau>_<shot>.png` | ⬜ |
-| V0.4 | 4 points de vue `Shot_*` dans `level_test` | ⬜ |
-| V0.5 | Page `docs/captures/<phase>/index.html` (avant/après côte à côte) | ⬜ |
-| V0.6 | Captures « avant » + mesures de référence | ⬜ |
-| V0.7 | Spike lumière : LightmapGI (précalcul + affichage), ReflectionProbe | ⬜ |
-| V0.8 | Spike image : glow, tonemaps, brouillard, MSAA, FXAA, échelle 3D | ⬜ |
-| V0.9 | Spike shaders/décor : texture d'écran, Decal, MultiMesh, compression VRAM web | ⬜ |
-| V0.10 | Spike chargement d'un pack de ressources à la demande sur le web | ⬜ |
+| V0.3 | `tools/capture_shots.gd` : points `Shot_*` → `docs/captures/<phase>/<niveau>_<shot>.png` | ✅ |
+| V0.4 | 4 points de vue `Shot_*` dans `level_test` | ✅ |
+| V0.5 | Page `docs/captures/<phase>/index.html` (avant/après côte à côte) | ✅ |
+| V0.6 | Captures « avant » + mesures de référence | ✅ (`docs/captures/V0/`, `metrics.json`) |
+| V0.7 | Spike lumière : LightmapGI (précalcul + affichage), ReflectionProbe | 🔄 vérifié en natif (précalcul 57 s, affichage OK) ; web à vérifier |
+| V0.8 | Spike image : glow, tonemaps, brouillard, MSAA, FXAA, échelle 3D | 🔄 sonde native faite (`probes_native.json`) ; web à vérifier |
+| V0.9 | Spike shaders/décor : texture d'écran, Decal, MultiMesh, compression VRAM web | 🔄 sonde native faite ; web à vérifier |
+| V0.10 | Spike chargement d'un pack de ressources à la demande sur le web | 🔄 vérifié en natif (`tools/make_test_pack.gd`) ; web à vérifier |
 | V0.11 | Tableau « disponible / plan B » dans le DEVLOG | ⬜ |
 | V0.12 | Rapport V0 | ⬜ |
+| V0.13 | CI GitHub Actions : analyse des scripts + tests GUT à chaque push | ✅ |
 
 ## Phase V1 : chaîne de rendu sur une salle vitrine ⬜
 
