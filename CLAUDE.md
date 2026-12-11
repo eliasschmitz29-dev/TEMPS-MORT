@@ -63,6 +63,18 @@ Installation de l'outillage (conteneur Linux) : voir `README.md` § « Installer
 - Le nombre de ticks physiques par seconde réelle ne change pas avec `time_scale` : seul le delta
   rétrécit. Au ralenti, la physique du monde devient donc *plus* stable, pas moins.
 
+## Pièges connus (Godot 4.8 / web)
+
+- **Mesurer le temps en ticks** (`Engine.get_physics_frames()`), jamais en nombre d'attentes :
+  en headless, `wait_physics_frames(1)` peut laisser passer 2 ticks.
+- Format texte `.tscn` : `Transform3D(...)` liste la base **par lignes**, puis l'origine.
+- `JavaScriptBridge.eval()` renvoie les booléens JS comme des entiers : convertir avec `bool()`.
+- Appeler `set_input_as_handled()` **avant** `reload_current_scene()`.
+- Contrôles créés en code : `set_anchors_and_offsets_preset()`, pas `set_anchors_preset()`.
+- Racine de niveau en `PROCESS_MODE_ALWAYS` : forcer les enfants en `PAUSABLE` (sinon tout tourne en pause).
+- Test navigateur : `?bench=1` désactive l'écran de départ et la capture, et imprime `TM_STAT` chaque seconde.
+  Les FPS sous SwiftShader (~4) ne veulent rien dire ; seuls draw calls et primitives sont exploitables.
+
 ## Couches de collision
 
 | # | Nom | Contenu |
@@ -83,6 +95,9 @@ Installation de l'outillage (conteneur Linux) : voir `README.md` § « Installer
 | Joueur (2) | ✔ | | ✔ | | | | | |
 | Ennemi (3) | ✔ | ✔ | ✔ | | | | | |
 | Balle joueur (4) | ✔ | | ✔ | | ✔ | | | |
+
+Note phase 1 : les balles sont des rayons (pas de corps). Leur masque de *détection* est celui du tableau ;
+la tourelle de test tire avec le masque monde + joueur.
 | Balle ennemie (5) | ✔ | ✔ | ✔ ¹ | ✔ | | | | |
 | Arme/objet (6) | ✔ | | ✔ | | | ✔ | | |
 | Éclat/douille (7) | ✔ | | | | | | | |

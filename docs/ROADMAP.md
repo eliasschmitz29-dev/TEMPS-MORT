@@ -7,7 +7,7 @@ de fin est entièrement cochée **et** validée par le producteur.
 
 ---
 
-## Phase 0 : cadrage et fondations ⏸ (en attente de validation)
+## Phase 0 : cadrage et fondations ✅ (validée par le producteur)
 
 | # | Tâche | Statut |
 |---|---|---|
@@ -31,38 +31,45 @@ de fin est entièrement cochée **et** validée par le producteur.
 **Checklist de fin de phase 0**
 - [x] La scène vide s'exporte en web (release, mono-thread)
 - [x] S'ouvre dans Chromium sans aucune erreur ni avertissement console (test automatisé)
-- [ ] S'ouvre dans **Firefox** sans erreur : **non testable dans ce conteneur**, à faire par le producteur
+- [ ] S'ouvre dans **Firefox** sans erreur : **non testable dans ce conteneur**, à faire par le producteur (toujours ouvert)
 - [x] Analyse des scripts sans erreur, tests GUT verts (12/12)
 - [x] Documents de projet rédigés
 
 ---
 
-## Phase 1 : le cœur (joueur + temps) ⬜
+## Phase 1 : le cœur (joueur + temps) ⏸ (en attente de validation)
 
-| # | Tâche |
-|---|---|
-| 1.1 | Décision Q1 (moteur physique) avec le producteur ; régler `physics/3d/physics_engine` |
-| 1.2 | `TimeManager` : squelette autoload, constantes exportées (MIN_SCALE, LOOK_MAX_SCALE, vitesses de lissage) |
-| 1.3 | `TimeManager` : calcul de l'échelle cible (mouvement, rotation, en l'air) via une API d'« intentions » envoyées par le joueur |
-| 1.4 | `TimeManager` : lissage exponentiel indépendant du framerate (calculé en temps réel) |
-| 1.5 | `TimeManager` : salves de temps (empilement = max, pas de somme), coupure nette à la mort |
-| 1.6 | `TimeManager` : utilitaires `real_delta()`, `world_to_real()`, protection des très petites valeurs |
-| 1.7 | Tests GUT du `TimeManager` : bornes, monotonie, convergence, salves, indépendance au framerate |
-| 1.8 | Contrôleur FPS : capsule de 1,8 m, caméra, visée souris dans `_unhandled_input`, sensibilité |
-| 1.9 | Contrôleur FPS : déplacement compensé, accélération/décélération réelles, gravité compensée, saut d'environ 1 m |
-| 1.10 | Capture du pointeur au clic ; perte de capture (Échap navigateur) ou `FOCUS_OUT` → pause provisoire |
-| 1.11 | Test GUT : le joueur garde sa vitesse réelle quel que soit `time_scale` (0,03 / 0,5 / 1,0) |
-| 1.12 | Greybox `level_test` : sol, murs, couverture, repères métriques, éclairage de base |
-| 1.13 | Projectile physique de base (vitesse en temps monde, détection continue, en pool) |
-| 1.14 | Traînée de balle (ruban de mesh) lisible à l'arrêt |
-| 1.15 | Tourelle de test qui tire en continu sur le joueur, avec télégraphie minimale |
-| 1.16 | Mort du joueur sur impact, recommencer en moins de 0,5 s (R) |
-| 1.17 | Overlay debug F3 : FPS, draw calls, objets physiques, time_scale (+ courbe sur 5 s) |
-| 1.18 | Test GUT : projectile à 3 % de sa distance à 0,03 (dans la vraie scène) |
-| 1.19 | Peaufinage du ressenti : réglage des courbes, export web, mesures FPS, rapport + script de playtest |
+| # | Tâche | Statut |
+|---|---|---|
+| 1.1 | Décision Q1 : **Jolt Physics** (validée par le producteur) | ✅ |
+| 1.2 | `TimeManager` : autoload, paramètres exportés | ✅ |
+| 1.3 | Échelle cible (mouvement, rotation, en l'air) via `report_player_state()` | ✅ |
+| 1.4 | Lissage exponentiel exact en temps réel (montée 14/s, descente 7/s) | ✅ |
+| 1.5 | Salves (max, pas de cumul), coupure nette à la mort | ✅ |
+| 1.6 | `real_delta()`, `world_to_real_factor()`, bornes (ε = 0,001, pas réel ≤ 0,25 s) | ✅ |
+| 1.7 | 22 tests du `TimeManager` | ✅ |
+| 1.8 | Contrôleur FPS : capsule de 1,8 m, visée souris (`screen_relative`) et manette | ✅ |
+| 1.9 | Déplacement compensé, accél./décél. réelles, gravité 20 m/s², saut de 1 m | ✅ |
+| 1.10 | Capture du pointeur au clic, pause sur perte de capture / perte de focus | ✅ (pointer lock réel : à valider par le producteur) |
+| 1.11 | Tests : vitesse réelle 5,000 m/s et saut identiques à ×0,03 / ×0,5 / ×1 | ✅ |
+| 1.12 | Greybox `level_test` (quadrillage métrique, couvertures, marches, 3 tourelles) | ✅ |
+| 1.13 | Balle physique : temps monde, détection continue par rayon, pool | ✅ |
+| 1.14 | Traînée en ruban orientée caméra | ✅ |
+| 1.15 | Tourelle de test avec télégraphie (laser) testée | ✅ |
+| 1.16 | Mort sur impact, redémarrage mesuré (7 à 16 ms dans Chromium) | ✅ |
+| 1.17 | Overlay F3 (FPS, draw calls, primitives, physique, échelle + courbe 5 s) + mode `?bench=1` | ✅ |
+| 1.18 | Tests : balle à 3,00 % à ×0,03 ; pas de traversée à 600 m/s ; télégraphie ≥ 0,4 s | ✅ |
+| 1.19 | Peaufinage du ressenti | 🔄 **nécessite ton playtest** (je ne peux pas ressentir le jeu) |
 
-**Critère :** immobile, balles quasi figées ; en mouvement, vitesse normale ; transitions fluides ;
-vitesse réelle du joueur constante ; 60 FPS dans le navigateur.
+**Checklist de fin de phase 1**
+- [x] Immobile : balles quasi figées (×0,03 mesuré dans le navigateur, capture à l'appui)
+- [x] En mouvement : vitesse normale (×1,00 mesuré dans le navigateur avec la touche W/Z)
+- [x] Transitions lissées, jamais de saut (testé, saut maximal < 0,25 par image)
+- [x] Vitesse réelle du joueur constante (5,000 m/s aux trois échelles)
+- [x] Redémarrage < 0,5 s (7 à 16 ms)
+- [x] Aucune erreur console navigateur, 46 tests verts, export web OK
+- [ ] **60 FPS sur iGPU : non mesurable ici** (rendu logiciel SwiftShader, ~4 FPS, sans valeur). Charge mesurée : 65 à 80 draw calls (budget 250), ~3 500 primitives (budget 150 000). À confirmer avec F3 sur ta machine.
+- [ ] Ralenti « grisant » : jugement du producteur au playtest
 
 ## Phase 2 : armes et interactions ⬜
 

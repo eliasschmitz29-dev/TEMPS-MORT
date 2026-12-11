@@ -1,6 +1,6 @@
 # TEMPS MORT : Game Design Document (vivant)
 
-> Version 0.1 · phase 0 · document de référence ; toute décision de design qui change est datée ici et dans `DEVLOG.md`.
+> Version 0.2 · phase 1 · document de référence ; toute décision de design qui change est datée ici et dans `DEVLOG.md`.
 
 ## 1. Concept
 
@@ -34,9 +34,9 @@ Autoload `TimeManager`, unique source de vérité de l'échelle de temps du mond
 |---|---|---|
 | Immobile | `MIN_SCALE` | 0,03 |
 | Déplacement | ↗ 1,0, proportionnel à l'intensité de l'input | — |
-| Rotation caméra | ↗ `LOOK_MAX_SCALE`, proportionnel à la vitesse angulaire | 0,15 |
+| Rotation caméra | ↗ `look_max_scale`, proportionnel à la vitesse angulaire | 0,15 (atteint à 5 rad/s) |
 | Action ponctuelle | salve à 1,0 | 0,15 à 0,3 s selon l'action |
-| En l'air | le temps continue de couler | — |
+| En l'air | le temps continue de couler | plancher ×0,6 |
 | Mort | coupure nette (seule exception au lissage) | — |
 
 - Transitions : interpolation exponentielle réglable, jamais de saut brutal.
@@ -132,7 +132,8 @@ réduction des effets, remappage) · écran de victoire (chrono, référence, pr
 
 | # | Question | Proposition | Statut |
 |---|---|---|---|
-| Q1 | Moteur physique : GodotPhysics3D ou Jolt ? | Jolt (défaut des projets Godot ≥ 4.6, plus stable sur les empilements et les rigidbodies rapides). Les deux passent le test du temps. À mesurer en phase 1 dans le navigateur. | À décider (producteur) |
+| Q1 | Moteur physique : GodotPhysics3D ou Jolt ? | **Jolt** | ✅ Décidé le 2026-12-11 |
 | Q2 | Les balles ennemies touchent-elles les autres ennemis ? | Oui : faire tirer un ennemi sur un autre est une chorégraphie gratifiante. | À valider en phase 3 |
-| Q3 | La rotation de la caméra fait-elle avancer le temps de façon audible ou visible ? | Oui, faiblement (jusqu'à 0,15), pour garder le lien de cause à effet. | Phase 1 |
+| Q3 | La rotation de la caméra fait-elle avancer le temps ? | Oui, jusqu'à ×0,15 à 5 rad/s (implémenté). À juger au playtest. | Playtest phase 1 |
+| Q5 | Échelle en l'air | ×0,6 minimum (implémenté) : le temps coule, sans être à pleine vitesse. À juger au playtest. | Playtest phase 1 |
 | Q4 | Typo du titre et de l'UI (OFL) | À choisir avec la planche de DA. | Phase 6 |

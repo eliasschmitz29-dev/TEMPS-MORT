@@ -2,6 +2,41 @@
 
 Journal daté des décisions et des problèmes résolus. Le plus récent en haut.
 
+## 2026-12-11 · Phase 1 : le cœur (joueur + temps)
+
+**Décisions**
+- **Jolt Physics** activé (Q1 validée par le producteur). Les vérifications du temps restent identiques.
+- `TimeManager` **inactif hors niveau** (`active`) : menus et tests à vitesse normale. Le niveau appelle `begin_level()`.
+- Lissage à deux vitesses : montée rapide (14/s, le monde répond tout de suite), descente plus douce (7/s, le monde
+  « se fige » avec grâce). Le jeu TrickShot Cars du producteur utilise les mêmes ordres de grandeur (14/6) : cohérent.
+- Salves **non cumulatives** (max des durées restantes) : tirer en rafale ne « stocke » pas de temps.
+- Joueur : toute la cinématique est en unités réelles (`real_velocity`), convertie avant `move_and_slide()` puis
+  reconvertie après (pour récupérer les collisions). Gravité 20 m/s² pour un saut d'1 m sec et lisible (0,63 s en l'air).
+- Balles : un rayon par tick couvre le segment parcouru → aucune traversée possible, même à 600 m/s (testé).
+  Pas de corps physique pour l'instant ; la collision balle contre balle (phase 2) demandera une forme de détection.
+- Tonemap **Filmic** (AgX ternissait les tons papier ; linéaire brûlait les blancs). Provisoire jusqu'à la planche de DA.
+
+**Bugs trouvés et corrigés**
+- *Salves en suspens* : hors niveau, une salve n'était jamais décomptée. Désormais ignorée hors niveau. (Trouvé par un test.)
+- *Soleil à l'envers* : j'écrivais les bases de transformation en colonnes ; le format texte de Godot est **en lignes**.
+  Le soleil éclairait par le dessous (scène plate, sans ombres). Repéré sur les captures du navigateur.
+- *Erreur console à chaque redémarrage* : `set_input_as_handled()` appelé après `reload_current_scene()`, quand le nœud
+  n'est plus dans l'arbre. Repéré uniquement par le test navigateur.
+- *Mode banc d'essai inactif sur le web* : `JavaScriptBridge.eval()` renvoie un booléen JS sous forme d'**entier** (1).
+- *Lissage trop lent sous 10 FPS* : le pas réel était borné à 0,1 s. Relevé à 0,25 s.
+- *Réticule invisible* : `set_anchors_preset()` ne recalcule pas les marges ; utiliser `set_anchors_and_offsets_preset()`.
+
+**Pièges de test documentés**
+- En headless, `wait_physics_frames(n)` peut laisser passer **plus de n ticks** (2 par attente observés). Toute mesure de
+  durée se fait avec `Engine.get_physics_frames()`. Ce piège m'a d'abord fait croire à un bug de télégraphie (0,22 s au
+  lieu de 0,4 s) : la tourelle était correcte, la mesure fausse.
+- `--check-only` compile chaque script isolément, sans autoloads → faux positifs. Remplacé par `tools/check_scripts.gd`.
+
+**Mesures (Chromium headless, SwiftShader)**
+- Mécanique du temps : ×0,030 immobile, ×1,000 en marchant (W/Z), ×0,030 deux secondes après l'arrêt.
+- Redémarrage : 7 à 16 ms. Chargement jusqu'au niveau : ~1,1 s en local.
+- Rendu : 65 à 80 draw calls, ~3 500 primitives. FPS non représentatifs (rendu logiciel).
+
 ## 2026-12-11 · Phase 0 : fondations
 
 **Environnement**
