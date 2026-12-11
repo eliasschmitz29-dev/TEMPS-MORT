@@ -129,7 +129,9 @@ func report_player_state(move_intensity: float, look_speed: float, airborne: boo
 ## durée restante et la plus forte échelle, pour qu'un tir rapide ne
 ## « capitalise » pas du temps.
 func burst(duration: float, scale: float = 1.0) -> void:
-	if _dead or duration <= 0.0:
+	# Hors niveau, rien ne décompterait la salve : elle resterait en suspens
+	# jusqu'au niveau suivant. On l'ignore.
+	if not active or _dead or duration <= 0.0:
 		return
 	if _burst_remaining <= 0.0:
 		_burst_scale = scale
