@@ -1,6 +1,7 @@
 # CLAUDE.md : mémoire du projet TEMPS MORT
 
 FPS solo pour navigateur (WebGL 2) où **le temps du monde n'avance que quand le joueur bouge**.
+**Version en cours : V2 « La claque visuelle »** (DA nuit, 20 niveaux, arsenal élargi). Ordre des phases : `docs/ROADMAP.md`.
 Moteur : **Godot 4.8 stable** · GDScript typé · renderer **Compatibility** · export Web **mono-thread**.
 
 Docs vivantes : `docs/GDD.md` (design), `docs/ROADMAP.md` (tâches/statut), `docs/DEVLOG.md` (journal).
@@ -12,7 +13,9 @@ Docs vivantes : `docs/GDD.md` (design), `docs/ROADMAP.md` (tâches/statut), `doc
 - Demander avant toute décision structurante : architecture du temps, nouvelle dépendance, abandon de fonctionnalité, moteur physique.
 - Un commit par tâche, messages en français : `feat:`, `fix:`, `refactor:`, `docs:`, `test:`, `chore:`.
 - Code et identifiants en anglais, commentaires et docs en français, UI en français.
-- Identité 100 % originale : aucun nom, texte, asset ni direction artistique d'une œuvre existante.
+- Identité 100 % originale : aucun nom, texte, asset ni direction artistique d'une œuvre existante. Aucune marque réelle dans le décor.
+- Toute amélioration visuelle est prouvée par des captures avant/après (`docs/captures/<phase>/`).
+- Tout effet visuel ou sonore suit l'échelle de temps du monde ; le joueur et l'UI, non.
 
 ## Commandes
 
@@ -24,6 +27,7 @@ Docs vivantes : `docs/GDD.md` (design), `docs/ROADMAP.md` (tâches/statut), `doc
 node tools/web_smoke_test.cjs   # (NODE_PATH=$(npm root -g)) ouvre build/web dans Chromium, vérifie la console
 python3 -m http.server 8000 --directory build/web   # test manuel → http://localhost:8000
 godot --headless --path . --script res://tools/setup_input_map.gd   # régénère la map d'inputs
+./tools/capture.sh <phase>   # captures réelles (Xvfb + OpenGL) → docs/captures/<phase>/ + index.html
 ```
 
 Installation de l'outillage (conteneur Linux) : voir `README.md` § « Installer l'environnement ».

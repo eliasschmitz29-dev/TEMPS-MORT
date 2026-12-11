@@ -94,10 +94,19 @@ visée imparfaite et réglable. Bris en 20 à 30 éclats, en pool, au ralenti, a
 | Brute | Fusil à pompe | Avance lentement, létal de près |
 | Escouade | Fusil d'assaut | Vagues, tir de suppression |
 
-## 7. Niveaux (30 à 90 s chacun)
+## 7. Niveaux (30 à 90 s chacun) : 20 niveaux en 4 actes (V2)
 
-1. Couloir (tutoriel, textes dans le décor) · 2. Ascenseur · 3. Bar · 4. Open space ·
-5. Parking souterrain · 6. Rame de métro · 7. Toit (vagues) · 8. Galerie d'art (final).
+| Acte | Niveaux |
+|---|---|
+| I : l'hôtel | 1 Couloir (tutoriel) · 2 Ascenseur · 3 Bar · 4 Open space · 5 Parking |
+| II : la ville | 6 Métro · 7 Toit · 8 Galerie d'art · 9 Marché de nuit · 10 Cuisine du restaurant |
+| III : les hauteurs | 11 Chantier du gratte-ciel · 12 Bibliothèque · 13 Plateau télé · 14 Serre tropicale · 15 Piscine olympique |
+| IV : le cœur de l'organisation | 16 Entrepôt frigorifique · 17 Salle des serveurs · 18 Téléphérique · 19 Opéra · 20 Penthouse (final) |
+
+Règle d'unicité : deux niveaux ne partagent jamais plus d'un axe parmi lieu, lumière et palette, forme de
+l'espace, idée de gameplay, moment « carte postale ». Le détail et le tableau de contrôle vivront dans
+`docs/LEVELS.md` (phase V5, soumis au producteur avant construction). La mise en scène finale passe du
+niveau 8 au niveau 20.
 
 Chaque niveau : une scène et une `LevelData`. Victoire : tous les ennemis détruits. Défaite : une balle.
 Pas de point de sauvegarde.
@@ -108,14 +117,18 @@ Enregistrement à chaque tick physique (joueur, ennemis, projectiles, armes, év
 temps monde, tampon circulaire. Relecture à vitesse réelle, puis texte final original (« TEMPS. MORT. »).
 On peut le passer ou le revoir.
 
-## 9. Direction artistique (originale)
+## 9. Direction artistique V2 : « béton, laiton et heure bleue »
 
-- Monde : architecture minimaliste, béton clair, tons papier et gris chauds, lumière douce et contrastée.
-- Ennemis : silhouettes humanoïdes stylisées en **verre cyan électrique** semi-translucide (fresnel).
-- Armes et objets : **graphite mat** avec un liseré lumineux discret, pour signaler « ça se ramasse ».
-- Dangers : projectiles avec une **traînée orange vif**.
-- Trois catégories, trois codes (forme + couleur + matériau), lisibles par les daltoniens.
-- Palette de travail (phase 0, à valider en phase 6) : papier `#EDE8DE`, encre `#292624`, danger `#FF6A1A`.
+Remplace la DA V1 (béton clair de jour). Détail, palette hex et matériaux : `docs/DA_V2.md` (phase V1).
+
+- Ville de nuit, entre l'heure bleue et minuit. Intérieurs **chauds** (béton clair, laiton, bois sombre,
+  lumière ambrée), extérieurs **froids** (bleu nuit, pluie, skyline lumineuse).
+- Ennemis en **verre cyan électrique** : complémentaire du fond chaud, donc naturellement lisible.
+- Projectiles : cœur blanc incandescent, halo orange.
+- Armes et objets ramassables : liseré lumineux, qui pulse quand le joueur est à portée.
+- Quatre piliers : la lumière d'abord, une densité crédible, des matériaux qui réagissent, la lisibilité
+  reine (contrôlée en niveaux de gris et en deutéranopie dans l'overlay).
+- Aucune marque réelle dans le décor ; aucune DA empruntée à une œuvre existante.
 
 ## 10. Audio
 
@@ -136,4 +149,5 @@ réduction des effets, remappage) · écran de victoire (chrono, référence, pr
 | Q2 | Les balles ennemies touchent-elles les autres ennemis ? | Oui : faire tirer un ennemi sur un autre est une chorégraphie gratifiante. | À valider en phase 3 |
 | Q3 | La rotation de la caméra fait-elle avancer le temps ? | Oui, jusqu'à ×0,15 à 5 rad/s (implémenté). À juger au playtest. | Playtest phase 1 |
 | Q5 | Échelle en l'air | ×0,6 minimum (implémenté) : le temps coule, sans être à pleine vitesse. À juger au playtest. | Playtest phase 1 |
-| Q4 | Typo du titre et de l'UI (OFL) | À choisir avec la planche de DA. | Phase 6 |
+| Q4 | Typo du titre et de l'UI (OFL) | À choisir avec la planche DA_V2. | Phase V1 |
+| Q6 | Textures CC0 : Poly Haven / ambientCG bloqués par le réseau du conteneur | Autoriser `dl.polyhaven.org`, `api.polyhaven.com`, `ambientcg.com`, sinon textures procédurales | Avant V1 |

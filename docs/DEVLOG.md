@@ -2,6 +2,19 @@
 
 Journal daté des décisions et des problèmes résolus. Le plus récent en haut.
 
+## 2026-12-11 · Version 2 « La claque visuelle » : démarrage de la phase V0
+
+- Prompt V2 reçu : DA nuit « béton, laiton et heure bleue », 20 niveaux uniques, arsenal élargi,
+  animations pro, pipeline d'assets du producteur.
+- Constat partagé avec le producteur : le prompt V2 suppose un jeu complet (armes, ennemis, niveaux 1 à 8,
+  replay) qui n'existe pas encore. **Ordre fusionné validé** (voir ROADMAP) : on construit armes et
+  ennemis directement en version V2.
+- Rendu réel vérifié : `xvfb-run godot --rendering-driver opengl3` donne OpenGL 4.5 Core, renderer
+  Compatibility, périphérique llvmpipe (rendu logiciel). Les captures sont donc possibles dans le conteneur ;
+  les FPS, eux, restent sans valeur.
+- Réseau : Poly Haven, ambientCG, Kenney, Quaternius et Google Fonts sont refusés par le proxy du conteneur
+  (HTTP 403). Question Q6 ouverte dans le GDD.
+
 ## 2026-12-11 · Phase 1 : le cœur (joueur + temps)
 
 **Décisions**
