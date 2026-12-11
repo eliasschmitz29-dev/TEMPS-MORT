@@ -58,8 +58,9 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"restart"):
-		restart()
+		# Marquer l'événement AVANT de recharger : après, ce nœud n'est plus dans l'arbre.
 		get_viewport().set_input_as_handled()
+		restart()
 		return
 	var click := event as InputEventMouseButton
 	var clicked: bool = click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT
@@ -74,8 +75,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 		State.DEAD:
 			if clicked:
-				restart()
 				get_viewport().set_input_as_handled()
+				restart()
 
 
 func _process(_delta: float) -> void:
