@@ -7,6 +7,7 @@ La page n'utilise que des chemins relatifs : elle s'ouvre directement depuis le 
 """
 import argparse
 import html
+import json
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "docs" / "captures"
@@ -22,6 +23,18 @@ figure{margin:0} figure img{width:100%;display:block;border-radius:4px;backgroun
 figcaption{margin-top:6px;color:#9a978f;font-size:13px}
 .missing{aspect-ratio:16/9;display:grid;place-items:center;border:1px dashed #3a3d45;border-radius:4px;color:#6b6962}
 """
+
+
+def load_metrics(directory: pathlib.Path) -> dict:
+    path = directory / "metrics.json"
+    return json.loads(path.read_text(encoding="utf-8")).get("shots", {}) if path.exists() else {}
+
+
+def stats_text(m: dict | None) -> str:
+    if not m:
+        return ""
+    return (f" · {m['draw_calls']} draw calls · {m['primitives']:,} triangles · "
+            f"{m['objects']} objets · VRAM {m['video_mem_mb']} Mo").replace(",", "\u202f")
 
 
 def figure(src: str | None, caption: str) -> str:
@@ -44,14 +57,16 @@ def main() -> None:
     shots = sorted(p.name for p in phase_dir.glob("*.png"))
     before = sorted(p.name for p in (ROOT / args.before).glob("*.png")) if args.before else []
     names = sorted(set(shots) | set(before))
+    metrics = load_metrics(phase_dir)
+    before_metrics = load_metrics(ROOT / args.before) if args.before else {}
 
     sections = []
     for name in names:
         title = name.removesuffix(".png").replace("_", " · ", 1)
         figs = []
         if args.before:
-            figs.append(figure(f"../{args.before}/{name}" if name in before else None, f"Avant ({args.before})"))
-        figs.append(figure(name if name in shots else None, f"Après ({args.phase})" if args.before else args.phase))
+            figs.append(figure(f"../{args.before}/{name}" if name in before else None, f"Avant ({args.before})" + stats_text(before_metrics.get(name))))
+        figs.append(figure(name if name in shots else None, (f"Après ({args.phase})" if args.before else args.phase) + stats_text(metrics.get(name))))
         sections.append(f'<section><h2>{html.escape(title)}</h2><div class="pair">{"".join(figs)}</div></section>')
 
     subtitle = f"Avant : {args.before} · Après : {args.phase}" if args.before else "Captures de référence"

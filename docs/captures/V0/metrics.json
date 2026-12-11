@@ -1,0 +1,39 @@
+{
+	"adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+	"godot": "4.8-stable (official)",
+	"phase": "V0",
+	"shots": {
+		"level_test_a_spawn.png": {
+			"draw_calls": 68,
+			"objects": 68,
+			"physics_active": 0,
+			"primitives": 3120,
+			"texture_mem_mb": 30.5,
+			"video_mem_mb": 36.6
+		},
+		"level_test_b_overview.png": {
+			"draw_calls": 65,
+			"objects": 65,
+			"physics_active": 0,
+			"primitives": 2796,
+			"texture_mem_mb": 30.5,
+			"video_mem_mb": 36.6
+		},
+		"level_test_c_turret.png": {
+			"draw_calls": 38,
+			"objects": 38,
+			"physics_active": 0,
+			"primitives": 2076,
+			"texture_mem_mb": 30.5,
+			"video_mem_mb": 36.6
+		},
+		"level_test_d_cover.png": {
+			"draw_calls": 43,
+			"objects": 43,
+			"physics_active": 0,
+			"primitives": 2064,
+			"texture_mem_mb": 30.5,
+			"video_mem_mb": 36.6
+		}
+	}
+}

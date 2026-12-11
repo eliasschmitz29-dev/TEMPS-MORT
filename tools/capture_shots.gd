@@ -29,6 +29,8 @@ var _only_levels: PackedStringArray = PackedStringArray()
 var _settle_frames: int = DEFAULT_SETTLE_FRAMES
 var _saved: int = 0
 var _failed: int = 0
+## Mesures de rendu par vue, écrites dans metrics.json (lues par la page HTML).
+var _metrics: Dictionary = {}
 
 
 func _initialize() -> void:
@@ -62,6 +64,14 @@ func _run() -> void:
 	_overlay().set("bench_mode", true)
 	for level_name: String in _list_levels():
 		await _capture_level(level_name, out_dir)
+	var json := FileAccess.open(ProjectSettings.globalize_path(out_dir + "metrics.json"), FileAccess.WRITE)
+	json.store_string(JSON.stringify({
+		"phase": _phase,
+		"adapter": RenderingServer.get_video_adapter_name(),
+		"godot": Engine.get_version_info()["string"],
+		"shots": _metrics,
+	}, "\t"))
+	json.close()
 	print("CAPTURE_DONE phase=%s saved=%d failed=%d" % [_phase, _saved, _failed])
 	quit(1 if _failed > 0 else 0)
 
@@ -107,6 +117,7 @@ func _capture_level(level_name: String, out_dir: String) -> void:
 		var file := "%s%s_%s.png" % [out_dir, level_name, shot.name.trim_prefix(SHOT_PREFIX).to_lower()]
 		if image.save_png(ProjectSettings.globalize_path(file)) == OK:
 			_saved += 1
+			_metrics[file.get_file()] = _render_stats()
 			print("CAPTURE_SAVED ", file)
 		else:
 			_failed += 1
@@ -130,6 +141,18 @@ func _hide_ui(level: Node) -> void:
 	for node: Node in level.find_children("*", "CanvasLayer", true, false):
 		(node as CanvasLayer).visible = false
 	(_overlay() as CanvasLayer).visible = false
+
+
+## Statistiques de la dernière image rendue (draw calls, primitives = triangles, mémoire vidéo).
+func _render_stats() -> Dictionary:
+	return {
+		"draw_calls": int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),
+		"primitives": int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)),
+		"objects": int(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)),
+		"video_mem_mb": snappedf(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0, 0.1),
+		"texture_mem_mb": snappedf(Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1048576.0, 0.1),
+		"physics_active": int(Performance.get_monitor(Performance.PHYSICS_3D_ACTIVE_OBJECTS)),
+	}
 
 
 func _overlay() -> Node:
