@@ -33,6 +33,15 @@ signal died
 ## Vitesse de rotation au stick (rad/s réelles) à pleine déflexion.
 @export var pad_look_speed: float = 3.2
 @export var invert_y: bool = false
+
+## Chrome envoie parfois, au moment où la souris est capturée, un premier mouvement énorme et faux
+## (la caméra « saute » vers le ciel). On ignore la souris pendant ce délai après la capture...
+const CAPTURE_LOOK_GRACE_MS: int = 120
+## ... et tout événement isolé plus grand que ceci (aucun geste réel n'y arrive en un événement).
+const MAX_LOOK_EVENT_PX: float = 500.0
+
+var _was_captured: bool = false
+var _look_grace_until_ms: int = 0
 @export_range(60.0, 89.9) var pitch_limit_degrees: float = 89.0
 
 @export_group("Temps")
@@ -55,12 +64,23 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not input_enabled or is_dead:
 		return
 	var motion := event as InputEventMouseMotion
-	if motion != null and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if motion != null and accept_look_event(motion.screen_relative, Input.mouse_mode == Input.MOUSE_MODE_CAPTURED, Time.get_ticks_msec()):
 		# screen_relative : non affecté par l'étirement de la fenêtre, donc la
 		# sensibilité ne dépend pas de la résolution.
 		var y_sign: float = -1.0 if invert_y else 1.0
 		_apply_look(-motion.screen_relative.x * mouse_sensitivity,
 			-motion.screen_relative.y * mouse_sensitivity * y_sign)
+
+
+## Filtre des mouvements de souris : vrai si celui-ci doit tourner la caméra.
+func accept_look_event(relative: Vector2, captured: bool, now_ms: int) -> bool:
+	if captured != _was_captured:
+		_was_captured = captured
+		if captured:
+			_look_grace_until_ms = now_ms + CAPTURE_LOOK_GRACE_MS
+	if not captured or now_ms < _look_grace_until_ms:
+		return false
+	return relative.length() <= MAX_LOOK_EVENT_PX
 
 
 func _physics_process(delta: float) -> void:
