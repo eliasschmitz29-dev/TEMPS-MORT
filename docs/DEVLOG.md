@@ -79,3 +79,11 @@ Point d'attention pour la suite : à 0,03, le joueur compensé envoie à `move_a
 **Mesures**
 - Build web : 31 Mo bruts (moteur wasm 30,5 Mo ; ~9,1 Mo en gzip -9), pck de 18 Ko.
 - Démarrage jusqu'à la ligne repère : ~0,9 s (serveur local, Chromium headless avec SwiftShader).
+
+### 2026-12-11 : build jouable publiée (artefact privé)
+
+- L'hébergeur d'artefacts refuse l'extension `.pck`. `tools/package_artifact.py` encode le pack en
+  base64 dans `index.pck.js` et démarre le moteur via `engine.init()` + `engine.preloadFile()` + `--main-pack`.
+  Le build standard `build/web/` (itch.io, serveur statique) n'est pas touché.
+- Test navigateur relancé sur `build/artifact/` : 8/8 vérifications OK, sans erreur console.
+- Non vérifié : le comportement dans le cadre (iframe) de claude.ai (capture du pointeur, audio).
