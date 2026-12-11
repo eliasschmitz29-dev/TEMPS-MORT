@@ -1,0 +1,31 @@
+[remap]
+
+importer="2d_array_texture"
+type="CompressedTexture2DArray"
+uid="uid://bdnblqx110not"
+path.bptc="res://.godot/imported/spike_lightmap_baked.exr-d19ebf380d29e26e55603864292c9fc8.bptc.ctexarray"
+path.astc="res://.godot/imported/spike_lightmap_baked.exr-d19ebf380d29e26e55603864292c9fc8.astc.ctexarray"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+
+[deps]
+
+source_file="res://tests/spikes/render/spike_lightmap_baked.exr"
+dest_files=["res://.godot/imported/spike_lightmap_baked.exr-d19ebf380d29e26e55603864292c9fc8.bptc.ctexarray", "res://.godot/imported/spike_lightmap_baked.exr-d19ebf380d29e26e55603864292c9fc8.astc.ctexarray"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/high_quality_mode=0
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/channel_pack=1
+mipmaps/generate=false
+mipmaps/limit=-1
+slices/horizontal=1
+slices/vertical=4

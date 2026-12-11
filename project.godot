@@ -15,9 +15,9 @@ config/description="FPS solo où le temps n'avance que quand tu bouges."
 config/version="0.0.1"
 run/main_scene="res://scenes/levels/level_test.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
-config/icon="res://icon.svg"
 boot_splash/bg_color=Color(0.93, 0.91, 0.87, 1)
 boot_splash/show_image=false
+config/icon="res://icon.svg"
 
 [audio]
 
@@ -45,7 +45,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/gut/plugin.cfg")
+enabled=PackedStringArray("res://addons/gut/plugin.cfg", "res://addons/tm_lightmap_baker/plugin.cfg")
 
 [input]
 

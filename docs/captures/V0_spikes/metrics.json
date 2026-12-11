@@ -1,0 +1,55 @@
+{
+	"adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+	"godot": "4.8-stable (official)",
+	"phase": "V0_spikes",
+	"shots": {
+		"spike_lightmap_baked_a_wide.png": {
+			"draw_calls": 33,
+			"objects": 33,
+			"physics_active": 0,
+			"primitives": 396,
+			"texture_mem_mb": 30.8,
+			"video_mem_mb": 37.0
+		},
+		"spike_lightmap_baked_b_window.png": {
+			"draw_calls": 24,
+			"objects": 24,
+			"physics_active": 0,
+			"primitives": 288,
+			"texture_mem_mb": 30.8,
+			"video_mem_mb": 37.0
+		},
+		"spike_lightmap_baked_c_counter.png": {
+			"draw_calls": 23,
+			"objects": 23,
+			"physics_active": 0,
+			"primitives": 276,
+			"texture_mem_mb": 30.8,
+			"video_mem_mb": 37.0
+		},
+		"spike_lightmap_realtime_a_wide.png": {
+			"draw_calls": 41,
+			"objects": 33,
+			"physics_active": 0,
+			"primitives": 396,
+			"texture_mem_mb": 30.5,
+			"video_mem_mb": 36.6
+		},
+		"spike_lightmap_realtime_b_window.png": {
+			"draw_calls": 31,
+			"objects": 24,
+			"physics_active": 0,
+			"primitives": 288,
+			"texture_mem_mb": 30.5,
+			"video_mem_mb": 36.6
+		},
+		"spike_lightmap_realtime_c_counter.png": {
+			"draw_calls": 29,
+			"objects": 23,
+			"physics_active": 0,
+			"primitives": 276,
+			"texture_mem_mb": 30.5,
+			"video_mem_mb": 36.6
+		}
+	}
+}

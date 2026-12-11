@@ -12,6 +12,7 @@ extends SceneTree
 ## Options (après `--`) :
 ##   --phase=<nom>        dossier de sortie (obligatoire)
 ##   --levels=a,b         noms de scènes à capturer (sans .tscn) ; par défaut tous les niveaux
+##   --dir=res://…/        dossier des scènes (défaut : les niveaux) ; ex. les spikes de rendu
 ##   --settle=<images>    images rendues avant chaque capture (ombres, glow) ; défaut 12
 ##
 ## Un `Shot_*` peut porter une métadonnée `fov` (float, degrés) ; sinon FOV = DEFAULT_FOV.
@@ -25,6 +26,7 @@ const DEFAULT_SETTLE_FRAMES := 12
 const LEVEL_WARMUP_FRAMES := 20
 
 var _phase: String = ""
+var _levels_dir: String = LEVELS_DIR
 var _only_levels: PackedStringArray = PackedStringArray()
 var _settle_frames: int = DEFAULT_SETTLE_FRAMES
 var _saved: int = 0
@@ -52,6 +54,10 @@ func _parse_args() -> void:
 			_phase = arg.trim_prefix("--phase=")
 		elif arg.begins_with("--levels="):
 			_only_levels = arg.trim_prefix("--levels=").split(",", false)
+		elif arg.begins_with("--dir="):
+			_levels_dir = arg.trim_prefix("--dir=")
+			if not _levels_dir.ends_with("/"):
+				_levels_dir += "/"
 		elif arg.begins_with("--settle="):
 			_settle_frames = maxi(arg.trim_prefix("--settle=").to_int(), 1)
 
@@ -78,7 +84,7 @@ func _run() -> void:
 
 func _list_levels() -> PackedStringArray:
 	var names := PackedStringArray()
-	for file: String in DirAccess.get_files_at(LEVELS_DIR):
+	for file: String in DirAccess.get_files_at(_levels_dir):
 		if not file.ends_with(".tscn"):
 			continue
 		var level_name := file.get_basename()
@@ -89,7 +95,7 @@ func _list_levels() -> PackedStringArray:
 
 
 func _capture_level(level_name: String, out_dir: String) -> void:
-	var packed := load(LEVELS_DIR + level_name + ".tscn") as PackedScene
+	var packed := load(_levels_dir + level_name + ".tscn") as PackedScene
 	if packed == null:
 		push_error("capture_shots : impossible de charger %s" % level_name)
 		_failed += 1
