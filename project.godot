@@ -13,7 +13,7 @@ config_version=5
 config/name="TEMPS MORT"
 config/description="FPS solo où le temps n'avance que quand tu bouges."
 config/version="0.0.1"
-run/main_scene="res://scenes/ui/boot.tscn"
+run/main_scene="res://scenes/levels/level_test.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 boot_splash/bg_color=Color(0.93, 0.91, 0.87, 1)
@@ -26,6 +26,7 @@ buses/default_bus_layout="res://audio/default_bus_layout.tres"
 [autoload]
 
 TimeManager="*res://autoload/time_manager.gd"
+DebugOverlay="*res://autoload/debug_overlay.gd"
 
 [debug]
 

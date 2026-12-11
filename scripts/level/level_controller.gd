@@ -1,0 +1,148 @@
+class_name LevelController
+extends Node3D
+## Racine d'un niveau : orchestre la partie (départ, jeu, pause, mort, redémarrage).
+##
+## États :
+##   WAITING_START → (clic) → PLAYING ⇄ PAUSED
+##   PLAYING → (balle) → DEAD → (R / clic) → redémarrage
+##
+## Navigateur (GDD §2.4) :
+##  - la capture du pointeur n'est demandée qu'en réponse à un clic ;
+##  - Échap dans le navigateur libère le pointeur sans forcément envoyer de
+##    touche au jeu : on détecte la perte de capture et on met en pause ;
+##  - la perte de focus de la fenêtre / de l'onglet met aussi en pause.
+##
+## Le redémarrage recharge la scène et mesure sa durée (budget : < 0,5 s).
+
+enum State { WAITING_START, PLAYING, PAUSED, DEAD }
+
+## Ligne repère lue par le test navigateur. Ne pas modifier sans mettre le test à jour.
+const READY_MARKER: String = "TEMPS_MORT_LEVEL_READY"
+## Budget de redémarrage (GDD §3.1, pilier 3).
+const RESTART_BUDGET_MS: float = 500.0
+
+## Survit au rechargement de la scène : instant où le redémarrage a été demandé.
+static var _restart_requested_usec: int = 0
+## Survit au rechargement : la partie a déjà été lancée par un clic (pas d'écran de départ au redémarrage).
+static var _session_started: bool = false
+
+var state: State = State.WAITING_START
+
+## Vrai tant que la capture demandée n'a pas encore été confirmée par le
+## navigateur (asynchrone sur le web) : évite une fausse « perte de capture ».
+var _awaiting_capture: bool = false
+
+@onready var player: Player = $Player
+@onready var hud: Hud = $Hud
+
+
+func _ready() -> void:
+	# Le contrôleur doit recevoir les clics pendant la pause, mais pas le monde :
+	# les enfants héritent sinon de PROCESS_MODE_ALWAYS et continueraient de tourner.
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	for child: Node in get_children():
+		if child != hud:
+			child.process_mode = Node.PROCESS_MODE_PAUSABLE
+	TimeManager.begin_level()
+	player.died.connect(_on_player_died)
+	_report_restart_time()
+	print("%s level=%s bench=%s" % [READY_MARKER, scene_file_path.get_file(), DebugOverlay.bench_mode])
+	if DebugOverlay.bench_mode:
+		# Banc d'essai : on joue sans écran de départ ni capture de la souris.
+		_enter_playing(false)
+	elif _session_started and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		_enter_playing(false)
+	else:
+		_set_state(State.WAITING_START)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"restart"):
+		restart()
+		get_viewport().set_input_as_handled()
+		return
+	var click := event as InputEventMouseButton
+	var clicked: bool = click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT
+	match state:
+		State.WAITING_START, State.PAUSED:
+			if clicked:
+				_enter_playing(true)
+				get_viewport().set_input_as_handled()
+		State.PLAYING:
+			if event.is_action_pressed(&"pause"):
+				pause()
+				get_viewport().set_input_as_handled()
+		State.DEAD:
+			if clicked:
+				restart()
+				get_viewport().set_input_as_handled()
+
+
+func _process(_delta: float) -> void:
+	if state != State.PLAYING or DebugOverlay.bench_mode:
+		return
+	var captured: bool = Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+	if _awaiting_capture:
+		if captured:
+			_awaiting_capture = false
+		return
+	if not captured:
+		# Pointeur libéré par le navigateur (Échap, changement d'onglet…).
+		pause()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and state == State.PLAYING and not DebugOverlay.bench_mode:
+		pause()
+
+
+func pause() -> void:
+	if state != State.PLAYING:
+		return
+	_set_state(State.PAUSED)
+
+
+func restart() -> void:
+	_restart_requested_usec = Time.get_ticks_usec()
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+
+
+func _enter_playing(request_capture: bool) -> void:
+	if request_capture:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		_awaiting_capture = true
+	_session_started = true
+	_set_state(State.PLAYING)
+
+
+func _set_state(new_state: State) -> void:
+	state = new_state
+	var playing: bool = new_state == State.PLAYING
+	get_tree().paused = new_state == State.PAUSED or new_state == State.WAITING_START
+	player.input_enabled = playing
+	if new_state == State.PAUSED or new_state == State.WAITING_START:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	match new_state:
+		State.WAITING_START:
+			hud.show_screen(Hud.Screen.START)
+		State.PAUSED:
+			hud.show_screen(Hud.Screen.PAUSE)
+		State.DEAD:
+			hud.show_screen(Hud.Screen.DEAD)
+		State.PLAYING:
+			hud.show_screen(Hud.Screen.NONE)
+
+
+func _on_player_died() -> void:
+	_set_state(State.DEAD)
+
+
+func _report_restart_time() -> void:
+	if _restart_requested_usec == 0:
+		return
+	var ms: float = float(Time.get_ticks_usec() - _restart_requested_usec) / 1000.0
+	_restart_requested_usec = 0
+	print("TM_RESTART ms=%.1f budget=%.0f" % [ms, RESTART_BUDGET_MS])
+	if ms > RESTART_BUDGET_MS:
+		push_warning("Redémarrage hors budget : %.1f ms" % ms)
