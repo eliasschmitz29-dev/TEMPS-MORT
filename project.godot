@@ -407,6 +407,10 @@ debug_overlay={
 3d_physics/layer_7="debris"
 3d_physics/layer_8="interaction"
 
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
