@@ -129,3 +129,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
 
 [node name="Hud" type="CanvasLayer" parent="."]
 script = ExtResource("6_hud")
+
+[node name="Shots" type="Node3D" parent="."]
+
+[node name="Shot_A_Spawn" type="Marker3D" parent="Shots"]
+transform = Transform3D(1, 0, 0, 0, 0.999918, 0.012799, 0, -0.012799, 0.999918, 0, 1.62, 12)
+
+[node name="Shot_B_Overview" type="Marker3D" parent="Shots"]
+transform = Transform3D(0.8, -0.182865, 0.571454, 0, 0.952424, 0.304776, -0.6, -0.243821, 0.761939, 15, 8, 17)
+
+[node name="Shot_C_Turret" type="Marker3D" parent="Shots"]
+transform = Transform3D(0.707107, 0.0356688, -0.706207, 0, 0.998727, 0.0504433, 0.707107, -0.0356688, 0.706207, -3.5, 1.3, -9.5)
+
+[node name="Shot_D_Cover" type="Marker3D" parent="Shots"]
+transform = Transform3D(0.906183, -0, 0.422885, 0, 1, 0, -0.422885, 0, 0.906183, -5, 1, 5)
