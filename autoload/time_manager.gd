@@ -23,6 +23,8 @@ signal burst_started(duration: float, scale: float)
 
 ## Plus petite échelle autorisée vers Engine.time_scale (évite les divisions par ~0).
 const SCALE_EPSILON: float = 0.001
+## Pas réel maximal par image (protège des gels de l'onglet sans fausser le lissage à bas FPS).
+const MAX_REAL_STEP: float = 0.25
 
 @export_group("Échelles")
 ## Échelle à l'arrêt complet. Point de départ GDD : 0,03.
@@ -80,8 +82,10 @@ func _process(_delta: float) -> void:
 		return
 	# Horloge réelle mesurée : indépendante d'Engine.time_scale, et bornée pour
 	# qu'un onglet en arrière-plan ou un gel du navigateur ne provoque pas de saut.
+	# Borne à 0,25 s (et non 0,1 s) : en dessous de 10 FPS, une borne trop basse
+	# ralentissait le lissage en temps réel (le monde mettait trop longtemps à se figer).
 	var now: int = Time.get_ticks_usec()
-	var real_dt: float = clampf(float(now - _last_ticks_usec) / 1_000_000.0, 0.0, 0.1)
+	var real_dt: float = clampf(float(now - _last_ticks_usec) / 1_000_000.0, 0.0, MAX_REAL_STEP)
 	_last_ticks_usec = now
 	if get_tree().paused:
 		return
