@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scenes/projectiles/bullet.gd" id="1_bullet"]
+[ext_resource type="Shader" path="res://shaders/bullet_trail.gdshader" id="2_trail"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_trail"]
+render_priority = 1
+shader = ExtResource("2_trail")
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_head"]
+radius = 0.035
+height = 0.16
+radial_segments = 8
+rings = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_head"]
+shading_mode = 0
+albedo_color = Color(0.16, 0.06, 0.02, 1)
+
+[node name="Bullet" type="Node3D" groups=["projectiles"]]
+script = ExtResource("1_bullet")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_head")
+surface_material_override/0 = SubResource("StandardMaterial3D_head")
+
+[node name="Trail" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+material_override = SubResource("ShaderMaterial_trail")
