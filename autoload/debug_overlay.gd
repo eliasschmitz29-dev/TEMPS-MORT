@@ -115,5 +115,7 @@ static func _detect_bench_mode() -> bool:
 		return true
 	if OS.has_feature("web"):
 		var found: Variant = JavaScriptBridge.eval("new URLSearchParams(window.location.search).has('bench')", true)
-		return found == true
+		# Le pont JavaScript renvoie les booléens JS sous forme d'entier (1/0) dans
+		# l'export web : on convertit explicitement (constaté sur Godot 4.8).
+		return found != null and bool(found)
 	return false
