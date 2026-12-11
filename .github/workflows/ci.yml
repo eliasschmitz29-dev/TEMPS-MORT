@@ -1,0 +1,53 @@
+# CI : analyse statique des scripts + suite GUT headless à chaque push et pull request.
+# L'export web et le test navigateur restent dans ./tools/verify.sh (plus lourds, lancés en local).
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.8-stable"
+
+jobs:
+  check-and-test:
+    name: Analyse + tests GUT
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache de l'éditeur Godot
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}-linux-x86_64
+
+      - name: Télécharger Godot
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot && cd ~/godot
+          curl -sSLf -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q godot.zip && rm godot.zip
+          mv "Godot_v${GODOT_VERSION}_linux.x86_64" godot
+
+      - name: Analyse des scripts
+        run: GODOT=~/godot/godot ./tools/check_scripts.sh
+
+      - name: Tests GUT
+        run: GODOT=~/godot/godot ./tools/run_tests.sh
+
+      - name: Rapport JUnit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-gut
+          path: tests/reports/
+          if-no-files-found: ignore

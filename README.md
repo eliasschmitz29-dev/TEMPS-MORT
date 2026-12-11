@@ -5,7 +5,11 @@
 FPS solo pour navigateur : le temps du monde n'avance que lorsque tu bouges.
 Godot 4.8 · GDScript · WebGL 2 (renderer Compatibility) · export web mono-thread.
 
-**État :** phase 0 (fondations) terminée. Voir [`docs/ROADMAP.md`](docs/ROADMAP.md).
+**État :** phases 0 et 1 terminées (le cœur : joueur + mécanique du temps, salle de test jouable).
+Version 2 « La claque visuelle » en cours, phase V0 (audit visuel et tests des techniques de rendu).
+Détail : [`docs/ROADMAP.md`](docs/ROADMAP.md).
+
+[![CI](https://github.com/eliasschmitz29-dev/TEMPS-MORT/actions/workflows/ci.yml/badge.svg)](https://github.com/eliasschmitz29-dev/TEMPS-MORT/actions/workflows/ci.yml)
 
 ## Lancer le jeu (build web)
 
@@ -22,6 +26,8 @@ Puis ouvrir http://localhost:8000 dans Chrome ou Firefox. Aucun en-tête serveur
 godot --path . -e          # ouvrir l'éditeur
 ./tools/verify.sh          # analyse + tests + export web + test navigateur
 ```
+La CI GitHub (`.github/workflows/ci.yml`) lance l'analyse des scripts et les tests GUT à chaque push.
+L'export web et le test navigateur restent à lancer en local avec `verify.sh`.
 
 ## Installer l'environnement (Linux x86_64)
 
