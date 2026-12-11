@@ -10,11 +10,12 @@
 [sub_resource type="Environment" id="Environment_test"]
 background_mode = 1
 background_color = Color(0.93, 0.91, 0.87, 1)
+background_energy_multiplier = 1.45
 ambient_light_source = 2
 ambient_light_color = Color(0.86, 0.84, 0.8, 1)
-ambient_light_energy = 0.55
-tonemap_mode = 4
-tonemap_white = 4.0
+ambient_light_energy = 0.45
+tonemap_mode = 2
+tonemap_white = 6.0
 glow_enabled = true
 glow_intensity = 0.4
 glow_bloom = 0.05
@@ -26,9 +27,9 @@ script = ExtResource("1_level")
 environment = SubResource("Environment_test")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.848048, 0, 0.529919, 0.417582, 0.615661, -0.668271, -0.326251, 0.788011, 0.522111, 0, 10, 0)
+transform = Transform3D(0.848048, 0.417582, -0.326251, 0, 0.615661, 0.788011, 0.529919, -0.668271, 0.522111, 0, 10, 0)
 light_color = Color(1, 0.95, 0.88, 1)
-light_energy = 1.25
+light_energy = 0.95
 shadow_enabled = true
 shadow_blur = 1.5
 directional_shadow_max_distance = 45.0
