@@ -1,0 +1,69 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scenes/props/test_turret.gd" id="1_turret"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_base"]
+height = 1.6
+radius = 0.45
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_base"]
+top_radius = 0.35
+bottom_radius = 0.5
+height = 1.2
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.2, 0.19, 0.18, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_head"]
+size = Vector3(0.5, 0.36, 0.6)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_barrel"]
+top_radius = 0.06
+bottom_radius = 0.08
+height = 0.6
+radial_segments = 10
+
+[sub_resource type="BoxMesh" id="BoxMesh_laser"]
+size = Vector3(0.012, 0.012, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_laser"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.32, 0.08, 0.15)
+disable_receive_shadows = true
+
+[node name="TestTurret" type="StaticBody3D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_turret")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("CylinderShape3D_base")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("CylinderMesh_base")
+surface_material_override/0 = SubResource("StandardMaterial3D_body")
+
+[node name="Pivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+
+[node name="Head" type="MeshInstance3D" parent="Pivot"]
+mesh = SubResource("BoxMesh_head")
+surface_material_override/0 = SubResource("StandardMaterial3D_body")
+
+[node name="Barrel" type="MeshInstance3D" parent="Pivot"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.5)
+mesh = SubResource("CylinderMesh_barrel")
+surface_material_override/0 = SubResource("StandardMaterial3D_body")
+
+[node name="Muzzle" type="Marker3D" parent="Pivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.85)
+
+[node name="Laser" type="MeshInstance3D" parent="Pivot/Muzzle"]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_laser")
+material_override = SubResource("StandardMaterial3D_laser")
