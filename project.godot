@@ -23,6 +23,10 @@ boot_splash/show_image=false
 
 buses/default_bus_layout="res://audio/default_bus_layout.tres"
 
+[autoload]
+
+TimeManager="*res://autoload/time_manager.gd"
+
 [debug]
 
 gdscript/warnings/untyped_declaration=2
