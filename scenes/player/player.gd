@@ -51,6 +51,8 @@ var _look_grace_until_ms: int = 0
 ## Désactivé tant que la partie n'a pas commencé, pendant la pause et après la mort.
 var input_enabled: bool = false
 var is_dead: bool = false
+## Vrai après la victoire : les dernières balles en vol ne comptent plus.
+var invulnerable: bool = false
 ## Vitesse en unités réelles (m/s), indépendante de l'échelle de temps.
 var real_velocity: Vector3 = Vector3.ZERO
 
@@ -58,6 +60,7 @@ var _look_accumulated: float = 0.0
 
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
+@onready var weapon_holder: WeaponHolder = $Head/Camera3D/WeaponHolder
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -114,7 +117,7 @@ func take_bullet_hit(_bullet: Node, _hit_position: Vector3, _hit_normal: Vector3
 
 
 func die() -> void:
-	if is_dead:
+	if is_dead or invulnerable:
 		return
 	is_dead = true
 	input_enabled = false

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="1_wd"]
+
+[resource]
+script = ExtResource("1_wd")
+display_name = "Bouteille"
+model = 2
+max_ammo = 0
+pellets = 1
+spread_degrees = 0.0
+bullet_speed = 30.0
+player_cooldown = 0.3
+enemy_cooldown = 1.0
+fire_burst_time = 0.1
+fire_burst_scale = 0.6
+recoil_kick = 0.0
+throw_speed = 18.0

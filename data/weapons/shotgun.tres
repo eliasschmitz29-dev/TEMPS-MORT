@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="1_wd"]
+
+[resource]
+script = ExtResource("1_wd")
+display_name = "Fusil à pompe"
+model = 1
+max_ammo = 2
+pellets = 6
+spread_degrees = 6.5
+bullet_speed = 28.0
+player_cooldown = 0.6
+enemy_cooldown = 1.8
+fire_burst_time = 0.22
+fire_burst_scale = 0.7
+recoil_kick = 0.14
+throw_speed = 15.0
