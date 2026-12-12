@@ -29,11 +29,13 @@ const THROW_BURST_SCALE: float = 0.7
 ## Portée à laquelle les ennemis entendent un tir (m).
 const NOISE_RADIUS: float = 22.0
 ## Position de repos de l'arme dans le champ (repère caméra).
-const REST_OFFSET: Vector3 = Vector3(0.16, -0.15, -0.36)
+const REST_OFFSET: Vector3 = Vector3(0.17, -0.19, -0.46)
 const LOWERED_OFFSET: Vector3 = Vector3(0.15, -0.42, -0.28)
 ## Arme en main : un peu plus petite que nature (champ de vision large) et tournée vers le centre.
 const VIEW_SCALE: float = 0.78
-const VIEW_YAW: float = 0.07
+const VIEW_YAW: float = 0.05
+## Canon légèrement relevé vers le point visé : on voit l'arme de l'arrière, pas du dessus.
+const VIEW_PITCH: float = 0.12
 ## Animation procédurale (temps réel).
 const BOB_FREQ: float = 1.9
 const BOB_AMP: Vector2 = Vector2(0.012, 0.009)
@@ -120,7 +122,7 @@ func equip(data: WeaponData, ammo_left: int = -1) -> void:
 	if data != null:
 		_view = WeaponModel.build(data.model)
 		_view.scale = Vector3.ONE * VIEW_SCALE
-		_view.rotation.y = VIEW_YAW
+		_view.rotation = Vector3(VIEW_PITCH, VIEW_YAW, 0.0)
 		add_child(_view)
 		_equip_t = 0.0
 	_emit_weapon()

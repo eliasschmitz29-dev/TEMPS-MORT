@@ -2,6 +2,37 @@
 
 Journal daté des décisions et des problèmes résolus. Le plus récent en haut.
 
+## 2026-12-12 · V2 express : nuit, ennemis en verre, armes, acte I jouable
+
+Demande du producteur : « termine la V2 aujourd'hui ». Réponse : la V2 complète (20 niveaux, arsenal,
+replay, audio…) ne tient pas en un jour sans bâcler. Accord sur une **V2 express** livrée en ligne le
+jour même, phases enchaînées sans validation intermédiaire (accord explicite du producteur).
+
+Livré :
+- **DA de nuit** sans aucune texture téléchargée : `shaders/world_surface.gdshader` (triplanaire en
+  coordonnées monde, 5 motifs, flaques), `SurfaceLibrary` (14 surfaces), ciel procédural
+  (`night_sky.gdshader` : dégradé, halo de la ville, deux rangées d'immeubles aux fenêtres éclairées,
+  feux d'obstacle, lune), pluie en particules (elle se fige avec le temps), lampes ambrées, AgX + brillance
+  + brouillard + étalonnage. Le cyan est réservé aux ennemis.
+- **Ennemis en verre** (`GlassEnemy`) : recrue (fonce et frappe) et tireur ; navigation calculée au
+  chargement ; télégraphie obligatoire (laser + verre qui blanchit) ; bris en 28 éclats dans un seul
+  MultiMesh (`ShardField`), simulés en temps monde.
+- **Armes** (`WeaponData` : pistolet, fusil à pompe, bouteille) : tir avec salve de temps, lancer
+  (étourdit et désarme), ramassage avec liseré pulsé, poing (étourdit, puis brise), arme en main animée
+  en temps réel.
+- **Acte I, niveaux 1 à 3** générés par `tools/gen_levels.py`, victoire et enchaînement, HUD.
+- **Preuves** : 76 tests GUT ; partie scriptée dans le vrai rendu (`tools/playtest_shots.gd` :
+  ramasser → tirer → balle figée → bris → télégraphie → victoire, 6/6 contrôles OK) ;
+  captures `docs/captures/V2x/` (avant/après, en jeu) ; test navigateur 8/8.
+
+Mesures (Xvfb/llvmpipe et SwiftShader : FPS non significatifs) : 255 à 263 appels de rendu en jeu au
+niveau 1 (contre 68 en V1), 313 au départ sous WebGL ; poids du build inchangé (wasm 9,1 Mo gzip).
+**Non mesuré** : FPS sur une vraie carte graphique. À vérifier par le producteur (F3).
+
+Limites connues : pas d'éclairage précalculé (plan B : lumières dynamiques sans ombre), pas de son,
+pas de replay, modèles d'armes et d'ennemis en primitives. Piège noté : un script `--script` est
+compilé avant les autoloads ; il doit charger à l'exécution tout script qui les référence.
+
 ## 2026-12-11 · CI GitHub et remise à jour des docs
 
 - CI GitHub Actions ajoutée : Godot 4.8-stable téléchargé (mis en cache), puis `check_scripts.sh` et `run_tests.sh`,

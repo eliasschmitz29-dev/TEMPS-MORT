@@ -28,6 +28,9 @@ node tools/web_smoke_test.cjs   # (NODE_PATH=$(npm root -g)) ouvre build/web dan
 python3 -m http.server 8000 --directory build/web   # test manuel → http://localhost:8000
 godot --headless --path . --script res://tools/setup_input_map.gd   # régénère la map d'inputs
 ./tools/capture.sh <phase>   # captures réelles (Xvfb + OpenGL) → docs/captures/<phase>/ + index.html
+python3 tools/gen_levels.py  # régénère les niveaux de la campagne (scenes/levels/level_0X_*.tscn)
+xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1280x720 --script res://tools/playtest_shots.gd
+                             # partie scriptée dans le vrai rendu → docs/captures/V2x/play/ (PLAYTEST_DONE ok=true)
 ```
 
 CI GitHub (`.github/workflows/ci.yml`) : analyse des scripts + tests GUT à chaque push (export web et navigateur : en local).
@@ -78,6 +81,8 @@ Installation de l'outillage (conteneur Linux) : voir `README.md` § « Installer
 - Appeler `set_input_as_handled()` **avant** `reload_current_scene()`.
 - Contrôles créés en code : `set_anchors_and_offsets_preset()`, pas `set_anchors_preset()`.
 - Racine de niveau en `PROCESS_MODE_ALWAYS` : forcer les enfants en `PAUSABLE` (sinon tout tourne en pause).
+- Un script lancé par `--script` est compilé **avant** les autoloads : toute référence à `TimeManager`
+  (même indirecte, via `Player`…) casse la compilation. Charger ces scripts à l'exécution (`load()`).
 - Test navigateur : `?bench=1` désactive l'écran de départ et la capture, et imprime `TM_STAT` chaque seconde.
   Les FPS sous SwiftShader (~4) ne veulent rien dire ; seuls draw calls et primitives sont exploitables.
 

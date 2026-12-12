@@ -22,7 +22,7 @@ static func build(model: WeaponData.Model) -> Node3D:
 			_add_box(root, "slide", Vector3(0.045, 0.05, 0.22), Vector3(0, 0.055, -0.06), _metal())
 			_add_box(root, "frame", Vector3(0.04, 0.03, 0.16), Vector3(0, 0.02, -0.04), _metal())
 			_add_box(root, "grip", Vector3(0.04, 0.12, 0.055), Vector3(0, -0.035, 0.03), _grip(), Vector3(-0.28, 0, 0))
-			_add_box(root, "trim", Vector3(0.047, 0.008, 0.2), Vector3(0, 0.083, -0.06), _brass())
+			_add_box(root, "trim", Vector3(0.05, 0.012, 0.16), Vector3(0, 0.03, -0.07), _brass())
 			_add_cylinder(root, "barrel", 0.011, 0.03, Vector3(0, 0.055, -0.18), _brass())
 			root.set_meta(&"muzzle", Vector3(0, 0.055, -0.2))
 		WeaponData.Model.SHOTGUN:

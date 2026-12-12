@@ -98,6 +98,19 @@ absorbées par les phases V2 correspondantes, pour ne pas construire deux fois l
 Boucle de chaque phase : PLANIFIER → IMPLÉMENTER → CAPTURER (avant/après) → TESTER → EXPORTER WEB →
 MESURER → RAPPORTER → attendre le « OK phase suivante ».
 
+## V2 express (2026-12-12) ✅ en ligne
+
+Livraison accélérée demandée par le producteur, hors boucle de validation par phase (accord explicite).
+Couvre une partie de V1 (DA de nuit), V3 (armes), V4 (ennemis) et V5 (niveaux 1 à 3). Détail : DEVLOG.
+
+| Fait | Reste à faire pour la V2 complète |
+|---|---|
+| Matériaux, ciel, pluie, lampes, post-traitement | Éclairage précalculé, LUT, préréglages qualité, overlay lisibilité |
+| Pistolet, fusil à pompe, bouteille, poing, lancer | Fusil d'assaut, lame, attrape au vol dédiée, douilles |
+| Recrue, tireur, télégraphie, bris en éclats | Brute, escouade, couverture, récupération d'arme |
+| Niveaux 1 à 3, victoire, enchaînement | Niveaux 4 à 20, `docs/LEVELS.md` |
+| — | Replay, audio, menus, réglages |
+
 ## Phase V0 : audit, captures « avant », tests des techniques 🔄
 
 | # | Tâche | Statut |

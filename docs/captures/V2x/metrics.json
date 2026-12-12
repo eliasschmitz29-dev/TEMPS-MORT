@@ -1,0 +1,79 @@
+{
+	"adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+	"godot": "4.8-stable (official)",
+	"phase": "V2x",
+	"shots": {
+		"level_01_corridor_a_spawn.png": {
+			"draw_calls": 313,
+			"objects": 316,
+			"physics_active": 0,
+			"primitives": 11214,
+			"texture_mem_mb": 38.2,
+			"video_mem_mb": 44.8
+		},
+		"level_01_corridor_b_window.png": {
+			"draw_calls": 116,
+			"objects": 117,
+			"physics_active": 0,
+			"primitives": 5300,
+			"texture_mem_mb": 38.2,
+			"video_mem_mb": 44.8
+		},
+		"level_01_corridor_c_console.png": {
+			"draw_calls": 265,
+			"objects": 268,
+			"physics_active": 0,
+			"primitives": 9404,
+			"texture_mem_mb": 38.2,
+			"video_mem_mb": 44.8
+		},
+		"level_02_elevator_a_spawn.png": {
+			"draw_calls": 234,
+			"objects": 237,
+			"physics_active": 0,
+			"primitives": 9164,
+			"texture_mem_mb": 38.0,
+			"video_mem_mb": 44.6
+		},
+		"level_02_elevator_b_hall.png": {
+			"draw_calls": 263,
+			"objects": 266,
+			"physics_active": 0,
+			"primitives": 10344,
+			"texture_mem_mb": 38.0,
+			"video_mem_mb": 44.6
+		},
+		"level_02_elevator_c_window.png": {
+			"draw_calls": 135,
+			"objects": 138,
+			"physics_active": 0,
+			"primitives": 5838,
+			"texture_mem_mb": 38.0,
+			"video_mem_mb": 44.6
+		},
+		"level_03_bar_a_spawn.png": {
+			"draw_calls": 328,
+			"objects": 337,
+			"physics_active": 0,
+			"primitives": 16826,
+			"texture_mem_mb": 38.0,
+			"video_mem_mb": 44.6
+		},
+		"level_03_bar_b_bar.png": {
+			"draw_calls": 252,
+			"objects": 261,
+			"physics_active": 0,
+			"primitives": 13850,
+			"texture_mem_mb": 38.0,
+			"video_mem_mb": 44.6
+		},
+		"level_03_bar_c_window.png": {
+			"draw_calls": 147,
+			"objects": 148,
+			"physics_active": 0,
+			"primitives": 6846,
+			"texture_mem_mb": 38.0,
+			"video_mem_mb": 44.6
+		}
+	}
+}
