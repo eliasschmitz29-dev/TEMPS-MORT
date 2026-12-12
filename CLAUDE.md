@@ -33,7 +33,10 @@ xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1280x720 --sc
                              # partie scriptée dans le vrai rendu → docs/captures/V2x/play/ (PLAYTEST_DONE ok=true)
 ```
 
-CI GitHub (`.github/workflows/ci.yml`) : analyse des scripts + tests GUT à chaque push (export web et navigateur : en local).
+CI GitHub (`.github/workflows/ci.yml`) : analyse des scripts + tests GUT à chaque push.
+Publication (`.github/workflows/pages.yml`) : export Web à chaque push sur `main` → GitHub Pages
+(https://eliasschmitz29-dev.github.io/TEMPS-MORT/). Modèle Web récupéré seul via `tools/fetch_web_template.py`.
+Test navigateur : en local.
 
 Installation de l'outillage (conteneur Linux) : voir `README.md` § « Installer l'environnement ».
 

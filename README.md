@@ -11,7 +11,12 @@ Détail : [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 [![CI](https://github.com/eliasschmitz29-dev/TEMPS-MORT/actions/workflows/ci.yml/badge.svg)](https://github.com/eliasschmitz29-dev/TEMPS-MORT/actions/workflows/ci.yml)
 
-## Lancer le jeu (build web)
+## Jouer en ligne
+
+**https://eliasschmitz29-dev.github.io/TEMPS-MORT/** (Chrome, Edge ou Firefox).
+Republié automatiquement à chaque push sur `main` par `.github/workflows/pages.yml`.
+
+## Lancer le jeu en local (build web)
 
 ```bash
 ./tools/export_web.sh
@@ -27,7 +32,8 @@ godot --path . -e          # ouvrir l'éditeur
 ./tools/verify.sh          # analyse + tests + export web + test navigateur
 ```
 La CI GitHub (`.github/workflows/ci.yml`) lance l'analyse des scripts et les tests GUT à chaque push.
-L'export web et le test navigateur restent à lancer en local avec `verify.sh`.
+Le workflow `pages.yml` exporte le jeu en Web à chaque push sur `main` et le publie sur GitHub Pages
+(sur une pull request, il vérifie seulement que l'export passe). Le test navigateur reste local (`verify.sh`).
 
 ## Installer l'environnement (Linux x86_64)
 

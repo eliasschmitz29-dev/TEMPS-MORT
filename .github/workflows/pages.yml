@@ -1,0 +1,84 @@
+# Publication du jeu sur GitHub Pages : export Web (mono-thread) à chaque push sur main.
+# Le build mono-thread n'a pas besoin des en-têtes COOP/COEP, que GitHub Pages ne sait pas envoyer.
+# Sur une pull request, le build est seulement vérifié (pas de mise en ligne).
+# Prérequis (une fois) : Settings → Pages → Source = « GitHub Actions ».
+name: Publication web
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.8-stable"
+  TEMPLATES_DIR: ~/.local/share/godot/export_templates/4.8.stable
+
+jobs:
+  build:
+    name: Export Web
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache de l'éditeur Godot
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}-linux-x86_64
+
+      - name: Télécharger Godot
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot && cd ~/godot
+          curl -sSLf -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q godot.zip && rm godot.zip
+          mv "Godot_v${GODOT_VERSION}_linux.x86_64" godot
+
+      - name: Cache du modèle d'export Web
+        id: cache-templates
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.TEMPLATES_DIR }}
+          key: godot-templates-web-nothreads-${{ env.GODOT_VERSION }}
+
+      - name: Télécharger le modèle d'export Web
+        if: steps.cache-templates.outputs.cache-hit != 'true'
+        run: python3 tools/fetch_web_template.py "$GODOT_VERSION" "$TEMPLATES_DIR"
+
+      - name: Export Web
+        run: GODOT=~/godot/godot ./tools/export_web.sh
+
+      - name: Préparer le site
+        run: touch build/web/.nojekyll
+
+      - name: Empaqueter pour GitHub Pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: build/web
+
+  deploy:
+    name: Mise en ligne
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Déployer sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
