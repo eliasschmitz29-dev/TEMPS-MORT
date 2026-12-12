@@ -74,7 +74,10 @@ func test_recruits_find_a_path_to_the_player() -> void:
 	var start_dist: Array[float] = []
 	for node: Node in get_tree().get_nodes_in_group(&"enemies"):
 		var e := node as GlassEnemy
-		if e != null and e.weapon == null:
+		if e != null and e.weapon != null:
+			# Les tireurs sont retirés : leurs balles (tir ami) pourraient briser une recrue en route.
+			e.queue_free()
+		elif e != null:
 			e.hear_noise(level.player.global_position)
 			recruits.append(e)
 			start_dist.append(e.global_position.distance_to(level.player.global_position))
@@ -83,5 +86,8 @@ func test_recruits_find_a_path_to_the_player() -> void:
 	while Engine.get_physics_frames() - start < 180:
 		await wait_physics_frames(1)
 	for i: int in recruits.size():
+		assert_true(is_instance_valid(recruits[i]), "recrue %d intacte" % i)
+		if not is_instance_valid(recruits[i]):
+			continue
 		var d: float = recruits[i].global_position.distance_to(level.player.global_position)
 		assert_lt(d, start_dist[i] - 3.0, "la recrue %d contourne le décor et se rapproche (%.1f → %.1f m)" % [i, start_dist[i], d])
