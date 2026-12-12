@@ -126,19 +126,20 @@ func show_screen(screen: Screen) -> void:
 	_image.visible = on_image
 	_scrim.visible = on_image
 	_spacer.custom_minimum_size.y = TEXT_DROP_ON_IMAGE if on_image else 0.0
-	var dark := on_image or screen in [Screen.DEAD, Screen.WON, Screen.FINISHED]
+	var dark := on_image or screen in [Screen.START, Screen.DEAD, Screen.WON, Screen.FINISHED]
 	_title.add_theme_constant_override(&"outline_size", TITLE_OUTLINE if dark else 0)
 	_subtitle.add_theme_constant_override(&"outline_size", SUBTITLE_OUTLINE if dark else 0)
 	_subtitle.add_theme_color_override(&"font_color", PAPER if dark else INK)
 	_title.visible = true
 	match screen:
 		Screen.START:
-			_panel.color = Color.TRANSPARENT if on_image else PAPER
-			_title.add_theme_color_override(&"font_color", INK)
+			# DA V2 (nuit) : sans illustration, fond bleu nuit et titre clair.
+			_panel.color = Color.TRANSPARENT if on_image else DARK_FALLBACK
+			_title.add_theme_color_override(&"font_color", HUD_TEXT)
 			_title.text = "TEMPS MORT"
 			# L'illustration d'accueil porte déjà le logo : pas de titre texte en double.
 			_title.visible = not on_image
-			_subtitle.text = "Cliquer pour jouer\nLe temps n'avance que quand tu bouges."
+			_subtitle.text = "Cliquer pour jouer\nLe temps n'avance que quand tu bouges.\nZQSD : bouger · clic : tirer · clic droit : lancer · E : ramasser"
 		Screen.PAUSE:
 			_panel.color = PAPER
 			_title.add_theme_color_override(&"font_color", INK)
