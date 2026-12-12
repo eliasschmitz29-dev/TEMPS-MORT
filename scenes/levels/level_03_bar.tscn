@@ -1,0 +1,747 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/level/level_controller.gd" id="level"]
+[ext_resource type="Script" path="res://scripts/level/greybox_block.gd" id="block"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="Script" path="res://scenes/projectiles/projectile_pool.gd" id="pool"]
+[ext_resource type="Script" path="res://scenes/ui/hud.gd" id="hud"]
+[ext_resource type="Environment" path="res://scenes/levels/env_night.tres" id="env"]
+[ext_resource type="Script" path="res://scenes/enemies/glass_enemy.gd" id="enemy"]
+[ext_resource type="Script" path="res://scenes/weapons/weapon_pickup.gd" id="pickup"]
+[ext_resource type="Script" path="res://scenes/props/lamp.gd" id="lamp"]
+[ext_resource type="Script" path="res://scenes/fx/rain.gd" id="rain"]
+[ext_resource type="Resource" path="res://data/weapons/pistol.tres" id="pistol"]
+[ext_resource type="Resource" path="res://data/weapons/shotgun.tres" id="shotgun"]
+[ext_resource type="Resource" path="res://data/weapons/bottle.tres" id="bottle"]
+
+[sub_resource type="NavigationMesh" id="navmesh"]
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 1
+cell_size = 0.25
+cell_height = 0.25
+agent_height = 2.0
+agent_radius = 0.5
+agent_max_climb = 0.25
+
+[sub_resource type="BoxShape3D" id="glass_Pane00"]
+size = Vector3(12.5, 4.4, 0.1)
+
+[node name="Level03Bar" type="Node3D"]
+script = ExtResource("level")
+level_title = "3 · LE BAR"
+level_subtitle = "Le Dernier Verre, minuit passé · les bouteilles se lancent aussi"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("env")
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.9864, 0.066, -0.1506, 0, 0.9159, 0.4015, 0.1644, 0.396, -0.9034, 0, 12, 0)
+light_color = Color(0.5, 0.62, 1, 1)
+light_energy = 0.55
+shadow_enabled = true
+shadow_blur = 1.2
+directional_shadow_max_distance = 40.0
+
+[node name="Nav" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("navmesh")
+
+[node name="Geometry" type="Node3D" parent="Nav"]
+
+[node name="Lamps" type="Node3D" parent="."]
+
+[node name="Enemies" type="Node3D" parent="."]
+
+[node name="Pickups" type="Node3D" parent="."]
+
+[node name="Shots" type="Node3D" parent="."]
+
+[node name="Block00" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, -0.25, -1.25)
+script = ExtResource("block")
+size = Vector3(5, 0.5, 4.5)
+surface = "wet_tile"
+
+[node name="Block01" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.25, -1.25)
+script = ExtResource("block")
+size = Vector3(5, 0.5, 4.5)
+surface = "wet_tile"
+
+[node name="Block02" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -0.25, -1.25)
+script = ExtResource("block")
+size = Vector3(5, 0.5, 4.5)
+surface = "wet_tile"
+
+[node name="Block03" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, -0.25, -1.25)
+script = ExtResource("block")
+size = Vector3(5, 0.5, 4.5)
+surface = "wet_tile"
+
+[node name="Block04" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, -0.25, -10.75)
+script = ExtResource("block")
+size = Vector3(5, 0.5, 14.5)
+surface = "wood_dark"
+
+[node name="Block05" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.25, -10.75)
+script = ExtResource("block")
+size = Vector3(5, 0.5, 14.5)
+surface = "wood_dark"
+
+[node name="Block06" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -0.25, -10.75)
+script = ExtResource("block")
+size = Vector3(5, 0.5, 14.5)
+surface = "wood_dark"
+
+[node name="Block07" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, -0.25, -10.75)
+script = ExtResource("block")
+size = Vector3(5, 0.5, 14.5)
+surface = "wood_dark"
+
+[node name="Block08" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 3.75, -8.5)
+script = ExtResource("block")
+size = Vector3(5, 0.3, 19)
+surface = "ceiling"
+
+[node name="Block09" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 3.75, -8.5)
+script = ExtResource("block")
+size = Vector3(5, 0.3, 19)
+surface = "ceiling"
+
+[node name="Block10" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 3.75, -8.5)
+script = ExtResource("block")
+size = Vector3(5, 0.3, 19)
+surface = "ceiling"
+
+[node name="Block11" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3.75, -8.5)
+script = ExtResource("block")
+size = Vector3(5, 0.3, 19)
+surface = "ceiling"
+
+[node name="Block12" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.725, 1.8, 1.15)
+script = ExtResource("block")
+size = Vector3(5.15, 3.6, 0.3)
+surface = "concrete"
+
+[node name="Block13" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.575, 1.8, 1.15)
+script = ExtResource("block")
+size = Vector3(5.15, 3.6, 0.3)
+surface = "concrete"
+
+[node name="Block14" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.575, 1.8, 1.15)
+script = ExtResource("block")
+size = Vector3(5.15, 3.6, 0.3)
+surface = "concrete"
+
+[node name="Block15" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.725, 1.8, 1.15)
+script = ExtResource("block")
+size = Vector3(5.15, 3.6, 0.3)
+surface = "concrete"
+
+[node name="Block16" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.15, 1.8, -15.625)
+script = ExtResource("block")
+size = Vector3(0.3, 3.6, 4.75)
+surface = "wood_panel"
+
+[node name="Block17" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.15, 1.8, -10.875)
+script = ExtResource("block")
+size = Vector3(0.3, 3.6, 4.75)
+surface = "wood_panel"
+
+[node name="Block18" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.15, 1.8, -6.125)
+script = ExtResource("block")
+size = Vector3(0.3, 3.6, 4.75)
+surface = "wood_panel"
+
+[node name="Block19" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.15, 1.8, -1.375)
+script = ExtResource("block")
+size = Vector3(0.3, 3.6, 4.75)
+surface = "wood_panel"
+
+[node name="Block20" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.15, 1.8, -15.625)
+script = ExtResource("block")
+size = Vector3(0.3, 3.6, 4.75)
+surface = "concrete"
+
+[node name="Block21" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.15, 1.8, -10.875)
+script = ExtResource("block")
+size = Vector3(0.3, 3.6, 4.75)
+surface = "concrete"
+
+[node name="Block22" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.15, 1.8, -6.125)
+script = ExtResource("block")
+size = Vector3(0.3, 3.6, 4.75)
+surface = "concrete"
+
+[node name="Block23" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.15, 1.8, -1.375)
+script = ExtResource("block")
+size = Vector3(0.3, 3.6, 4.75)
+surface = "concrete"
+
+[node name="Block24" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 1.8, -18.15)
+script = ExtResource("block")
+size = Vector3(1.8, 3.6, 0.3)
+surface = "concrete"
+
+[node name="Block25" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4167, 0.4, -18.15)
+script = ExtResource("block")
+size = Vector3(4.1667, 0.8, 0.3)
+surface = "concrete"
+
+[node name="Block26" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0.4, -18.15)
+script = ExtResource("block")
+size = Vector3(4.1667, 0.8, 0.3)
+surface = "concrete"
+
+[node name="Block27" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9167, 0.4, -18.15)
+script = ExtResource("block")
+size = Vector3(4.1667, 0.8, 0.3)
+surface = "concrete"
+
+[node name="Block28" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4167, 3.4, -18.15)
+script = ExtResource("block")
+size = Vector3(4.1667, 0.4, 0.3)
+surface = "concrete"
+
+[node name="Block29" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 3.4, -18.15)
+script = ExtResource("block")
+size = Vector3(4.1667, 0.4, 0.3)
+surface = "concrete"
+
+[node name="Block30" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9167, 3.4, -18.15)
+script = ExtResource("block")
+size = Vector3(4.1667, 0.4, 0.3)
+surface = "concrete"
+
+[node name="Block31" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.575, 1.8, -18.15)
+script = ExtResource("block")
+size = Vector3(3.15, 3.6, 0.3)
+surface = "concrete"
+
+[node name="Block32" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.725, 1.8, -18.15)
+script = ExtResource("block")
+size = Vector3(3.15, 3.6, 0.3)
+surface = "concrete"
+
+[node name="Deco00" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 2, -18.15)
+script = ExtResource("block")
+size = Vector3(0.08, 2.4, 0.16)
+surface = "metal_dark"
+decorative = true
+
+[node name="Deco01" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4167, 2, -18.15)
+script = ExtResource("block")
+size = Vector3(0.08, 2.4, 0.16)
+surface = "metal_dark"
+decorative = true
+
+[node name="Deco02" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3333, 2, -18.15)
+script = ExtResource("block")
+size = Vector3(0.08, 2.4, 0.16)
+surface = "metal_dark"
+decorative = true
+
+[node name="Deco03" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 2, -18.15)
+script = ExtResource("block")
+size = Vector3(0.08, 2.4, 0.16)
+surface = "metal_dark"
+decorative = true
+
+[node name="Deco04" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1667, 2, -18.15)
+script = ExtResource("block")
+size = Vector3(0.08, 2.4, 0.16)
+surface = "metal_dark"
+decorative = true
+
+[node name="Deco05" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9167, 2, -18.15)
+script = ExtResource("block")
+size = Vector3(0.08, 2.4, 0.16)
+surface = "metal_dark"
+decorative = true
+
+[node name="Deco06" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2, -18.15)
+script = ExtResource("block")
+size = Vector3(0.08, 2.4, 0.16)
+surface = "metal_dark"
+decorative = true
+
+[node name="Deco07" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4167, 2, -18.15)
+script = ExtResource("block")
+size = Vector3(4.1667, 0.06, 0.16)
+surface = "metal_dark"
+decorative = true
+
+[node name="Deco08" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 2, -18.15)
+script = ExtResource("block")
+size = Vector3(4.1667, 0.06, 0.16)
+surface = "metal_dark"
+decorative = true
+
+[node name="Deco09" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9167, 2, -18.15)
+script = ExtResource("block")
+size = Vector3(4.1667, 0.06, 0.16)
+surface = "metal_dark"
+decorative = true
+
+[node name="Pane00" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 3, -18.15)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Nav/Geometry/Pane00"]
+shape = SubResource("glass_Pane00")
+
+[node name="Rain00" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 9, -21)
+script = ExtResource("rain")
+area = Vector3(16, 12, 4)
+
+[node name="Block33" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 0.55, -12)
+script = ExtResource("block")
+size = Vector3(1, 1.1, 6)
+surface = "wood_panel"
+
+[node name="Block34" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 0.55, -6)
+script = ExtResource("block")
+size = Vector3(1, 1.1, 6)
+surface = "wood_panel"
+
+[node name="Block35" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.725, 1.13, -13.0667)
+script = ExtResource("block")
+size = Vector3(1.25, 0.06, 4.0667)
+surface = "marble"
+
+[node name="Block36" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.725, 1.13, -9)
+script = ExtResource("block")
+size = Vector3(1.25, 0.06, 4.0667)
+surface = "marble"
+
+[node name="Block37" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.725, 1.13, -4.9333)
+script = ExtResource("block")
+size = Vector3(1.25, 0.06, 4.0667)
+surface = "marble"
+
+[node name="Deco10" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.085, 0.21, -12)
+script = ExtResource("block")
+size = Vector3(0.07, 0.06, 6)
+surface = "brass"
+decorative = true
+
+[node name="Deco11" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.085, 0.21, -6)
+script = ExtResource("block")
+size = Vector3(0.07, 0.06, 6)
+surface = "brass"
+decorative = true
+
+[node name="Deco12" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 1.95, -12)
+script = ExtResource("block")
+size = Vector3(0.4, 2.1, 6)
+surface = "bottles"
+decorative = true
+
+[node name="Deco13" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 1.95, -6)
+script = ExtResource("block")
+size = Vector3(0.4, 2.1, 6)
+surface = "bottles"
+decorative = true
+
+[node name="Block38" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 0.45, -12)
+script = ExtResource("block")
+size = Vector3(0.5, 0.9, 6)
+surface = "wood_dark"
+
+[node name="Block39" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 0.45, -6)
+script = ExtResource("block")
+size = Vector3(0.5, 0.9, 6)
+surface = "wood_dark"
+
+[node name="Lamp00" type="Node3D" parent="Lamps"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 9.4, 3.2, -6)
+script = ExtResource("lamp")
+kind = "strip"
+light_color = Color(1, 0.7, 0.42, 1)
+energy = 1.2
+light_range = 4
+
+[node name="Lamp01" type="Node3D" parent="Lamps"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 9.4, 3.2, -12)
+script = ExtResource("lamp")
+kind = "strip"
+light_color = Color(1, 0.7, 0.42, 1)
+energy = 1.2
+light_range = 4
+
+[node name="Lamp02" type="Node3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 3.55, -4.5)
+script = ExtResource("lamp")
+kind = "pendant"
+light_color = Color(1, 0.7, 0.42, 1)
+energy = 1.4
+light_range = 5.5
+
+[node name="Lamp03" type="Node3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 3.55, -9)
+script = ExtResource("lamp")
+kind = "pendant"
+light_color = Color(1, 0.7, 0.42, 1)
+energy = 1.4
+light_range = 5.5
+
+[node name="Lamp04" type="Node3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 3.55, -13.5)
+script = ExtResource("lamp")
+kind = "pendant"
+light_color = Color(1, 0.7, 0.42, 1)
+energy = 1.4
+light_range = 5.5
+
+[node name="Block40" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.375, -4)
+script = ExtResource("block")
+size = Vector3(0.4, 0.75, 0.4)
+surface = "brass"
+
+[node name="Block41" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.375, -6)
+script = ExtResource("block")
+size = Vector3(0.4, 0.75, 0.4)
+surface = "brass"
+
+[node name="Block42" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.375, -8)
+script = ExtResource("block")
+size = Vector3(0.4, 0.75, 0.4)
+surface = "brass"
+
+[node name="Block43" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.375, -10)
+script = ExtResource("block")
+size = Vector3(0.4, 0.75, 0.4)
+surface = "brass"
+
+[node name="Block44" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.375, -12)
+script = ExtResource("block")
+size = Vector3(0.4, 0.75, 0.4)
+surface = "brass"
+
+[node name="Block45" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.375, -14)
+script = ExtResource("block")
+size = Vector3(0.4, 0.75, 0.4)
+surface = "brass"
+
+[node name="Block46" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.55, 0.6, -4)
+script = ExtResource("block")
+size = Vector3(0.7, 1.2, 2.8)
+surface = "leather"
+
+[node name="Block47" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.9, 0.225, -4)
+script = ExtResource("block")
+size = Vector3(0.6, 0.45, 2.8)
+surface = "leather"
+
+[node name="Block48" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.45, 0.39, -4)
+script = ExtResource("block")
+size = Vector3(1.1, 0.78, 1.2)
+surface = "wood_dark"
+
+[node name="Lamp05" type="Node3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.45, 0.98, -3.7)
+script = ExtResource("lamp")
+kind = "table"
+light_color = Color(1, 0.7, 0.42, 1)
+energy = 1
+light_range = 3.8
+
+[node name="Block49" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.55, 0.6, -8.5)
+script = ExtResource("block")
+size = Vector3(0.7, 1.2, 2.8)
+surface = "leather"
+
+[node name="Block50" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.9, 0.225, -8.5)
+script = ExtResource("block")
+size = Vector3(0.6, 0.45, 2.8)
+surface = "leather"
+
+[node name="Block51" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.45, 0.39, -8.5)
+script = ExtResource("block")
+size = Vector3(1.1, 0.78, 1.2)
+surface = "wood_dark"
+
+[node name="Lamp06" type="Node3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.45, 0.98, -8.2)
+script = ExtResource("lamp")
+kind = "table"
+light_color = Color(1, 0.7, 0.42, 1)
+energy = 1
+light_range = 3.8
+
+[node name="Block52" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.55, 0.6, -13)
+script = ExtResource("block")
+size = Vector3(0.7, 1.2, 2.8)
+surface = "leather"
+
+[node name="Block53" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.9, 0.225, -13)
+script = ExtResource("block")
+size = Vector3(0.6, 0.45, 2.8)
+surface = "leather"
+
+[node name="Block54" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.45, 0.39, -13)
+script = ExtResource("block")
+size = Vector3(1.1, 0.78, 1.2)
+surface = "wood_dark"
+
+[node name="Lamp07" type="Node3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.45, 0.98, -12.7)
+script = ExtResource("lamp")
+kind = "table"
+light_color = Color(1, 0.7, 0.42, 1)
+energy = 1
+light_range = 3.8
+
+[node name="Lamp08" type="Node3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 3.55, -2.5)
+script = ExtResource("lamp")
+kind = "ceiling"
+light_color = Color(1, 0.7, 0.42, 1)
+energy = 1.5
+light_range = 7.5
+
+[node name="Lamp09" type="Node3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 3.55, -8)
+script = ExtResource("lamp")
+kind = "ceiling"
+light_color = Color(1, 0.7, 0.42, 1)
+energy = 1.5
+light_range = 7.5
+
+[node name="Lamp10" type="Node3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 3.55, -13.5)
+script = ExtResource("lamp")
+kind = "ceiling"
+light_color = Color(1, 0.7, 0.42, 1)
+energy = 1.5
+light_range = 7.5
+
+[node name="Lamp11" type="Node3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.55, -2.5)
+script = ExtResource("lamp")
+kind = "ceiling"
+light_color = Color(1, 0.7, 0.42, 1)
+energy = 1.5
+light_range = 7.5
+
+[node name="Lamp12" type="Node3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.55, -8)
+script = ExtResource("lamp")
+kind = "ceiling"
+light_color = Color(1, 0.7, 0.42, 1)
+energy = 1.5
+light_range = 7.5
+
+[node name="Lamp13" type="Node3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.55, -13.5)
+script = ExtResource("lamp")
+kind = "ceiling"
+light_color = Color(1, 0.7, 0.42, 1)
+energy = 1.5
+light_range = 7.5
+
+[node name="Block55" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.525, -6.5)
+script = ExtResource("block")
+size = Vector3(0.9, 1.05, 0.9)
+surface = "wood_dark"
+
+[node name="Lamp14" type="Node3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 3.55, -6.5)
+script = ExtResource("lamp")
+kind = "pendant"
+light_color = Color(1, 0.7, 0.42, 1)
+energy = 1
+light_range = 5
+
+[node name="Block56" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.525, -9.5)
+script = ExtResource("block")
+size = Vector3(0.9, 1.05, 0.9)
+surface = "wood_dark"
+
+[node name="Lamp15" type="Node3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.55, -9.5)
+script = ExtResource("lamp")
+kind = "pendant"
+light_color = Color(1, 0.7, 0.42, 1)
+energy = 1
+light_range = 5
+
+[node name="Block57" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.525, -12.5)
+script = ExtResource("block")
+size = Vector3(0.9, 1.05, 0.9)
+surface = "wood_dark"
+
+[node name="Lamp16" type="Node3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3.55, -12.5)
+script = ExtResource("lamp")
+kind = "pendant"
+light_color = Color(1, 0.7, 0.42, 1)
+energy = 1
+light_range = 5
+
+[node name="Block58" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.525, -15)
+script = ExtResource("block")
+size = Vector3(0.9, 1.05, 0.9)
+surface = "wood_dark"
+
+[node name="Lamp17" type="Node3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 3.55, -15)
+script = ExtResource("lamp")
+kind = "pendant"
+light_color = Color(1, 0.7, 0.42, 1)
+energy = 1
+light_range = 5
+
+[node name="Block59" type="StaticBody3D" parent="Nav/Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0.4, -2.2)
+script = ExtResource("block")
+size = Vector3(1, 0.8, 0.8)
+surface = "wood_dark"
+
+[node name="Pickup00" type="RigidBody3D" parent="Pickups"]
+transform = Transform3D(0, -0.9211, 0.3894, 1, 0, 0, 0, 0.3894, 0.9211, -1.7, 0.86, -2.2)
+sleeping = true
+script = ExtResource("pickup")
+weapon = ExtResource("pistol")
+
+[node name="Pickup01" type="RigidBody3D" parent="Pickups"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.65, 1.32, -3.6)
+sleeping = true
+script = ExtResource("pickup")
+weapon = ExtResource("bottle")
+
+[node name="Pickup02" type="RigidBody3D" parent="Pickups"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.65, 1.32, -5.2)
+sleeping = true
+script = ExtResource("pickup")
+weapon = ExtResource("bottle")
+
+[node name="Pickup03" type="RigidBody3D" parent="Pickups"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.65, 1.32, -7.4)
+sleeping = true
+script = ExtResource("pickup")
+weapon = ExtResource("bottle")
+
+[node name="Pickup04" type="RigidBody3D" parent="Pickups"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.65, 1.32, -11)
+sleeping = true
+script = ExtResource("pickup")
+weapon = ExtResource("bottle")
+
+[node name="Pickup05" type="RigidBody3D" parent="Pickups"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.2, -6.3)
+sleeping = true
+script = ExtResource("pickup")
+weapon = ExtResource("bottle")
+
+[node name="Glass00" type="CharacterBody3D" parent="Enemies"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8, 0, -9)
+script = ExtResource("enemy")
+start_weapon = ExtResource("pistol")
+
+[node name="Glass01" type="CharacterBody3D" parent="Enemies"]
+transform = Transform3D(-0.8776, 0, -0.4794, 0, 1, 0, 0.4794, 0, -0.8776, -5, 0, -10.5)
+script = ExtResource("enemy")
+
+[node name="Glass02" type="CharacterBody3D" parent="Enemies"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.5, 0, -12)
+script = ExtResource("enemy")
+
+[node name="Glass03" type="CharacterBody3D" parent="Enemies"]
+transform = Transform3D(-0.9553, 0, -0.2955, 0, 1, 0, 0.2955, 0, -0.9553, -6.5, 0, -16)
+script = ExtResource("enemy")
+start_weapon = ExtResource("pistol")
+
+[node name="Glass04" type="CharacterBody3D" parent="Enemies"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.5, 0, -16.5)
+script = ExtResource("enemy")
+start_weapon = ExtResource("shotgun")
+
+[node name="Shot_A_Spawn" type="Marker3D" parent="Shots"]
+transform = Transform3D(0.9941, 0.0037, -0.108, 0, 0.9994, 0.0346, 0.1081, -0.0344, 0.9936, -1, 1.62, -0.8)
+
+[node name="Shot_B_Bar" type="Marker3D" parent="Shots"]
+transform = Transform3D(0.9119, 0.015, -0.4101, 0, 0.9993, 0.0365, 0.4104, -0.0332, 0.9113, 2.5, 1.7, -2)
+
+[node name="Shot_C_Window" type="Marker3D" parent="Shots"]
+transform = Transform3D(0.9648, 0.0088, 0.263, 0, 0.9994, -0.0333, -0.2631, 0.0321, 0.9642, 0, 1.62, -9)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -0.8)
+
+[node name="ProjectilePool" type="Node3D" parent="."]
+script = ExtResource("pool")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+script = ExtResource("hud")

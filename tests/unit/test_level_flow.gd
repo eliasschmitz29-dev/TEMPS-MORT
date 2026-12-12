@@ -61,3 +61,27 @@ func test_navigation_mesh_is_baked_at_load() -> void:
 	await wait_physics_frames(2)
 	var region := level.get_node("Nav") as NavigationRegion3D
 	assert_gt(region.navigation_mesh.get_polygon_count(), 10, "maillage de navigation calculé au chargement")
+
+
+func test_recruits_find_a_path_to_the_player() -> void:
+	var level := (load(Campaign.LEVELS[2]) as PackedScene).instantiate() as LevelController
+	add_child_autofree(level)
+	await wait_physics_frames(2)
+	level.player.invulnerable = true
+	# Temps normal pour ce test (sinon le TimeManager fige le monde : le joueur ne bouge pas).
+	get_tree().root.get_node("TimeManager").call(&"end_level")
+	var recruits: Array[GlassEnemy] = []
+	var start_dist: Array[float] = []
+	for node: Node in get_tree().get_nodes_in_group(&"enemies"):
+		var e := node as GlassEnemy
+		if e != null and e.weapon == null:
+			e.hear_noise(level.player.global_position)
+			recruits.append(e)
+			start_dist.append(e.global_position.distance_to(level.player.global_position))
+	assert_gt(recruits.size(), 0, "le bar a des recrues à mains nues")
+	var start: int = Engine.get_physics_frames()
+	while Engine.get_physics_frames() - start < 180:
+		await wait_physics_frames(1)
+	for i: int in recruits.size():
+		var d: float = recruits[i].global_position.distance_to(level.player.global_position)
+		assert_lt(d, start_dist[i] - 3.0, "la recrue %d contourne le décor et se rapproche (%.1f → %.1f m)" % [i, start_dist[i], d])
