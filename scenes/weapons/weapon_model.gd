@@ -4,9 +4,9 @@ extends RefCounted
 ## par des modèles importés sans toucher au gameplay). Convention : le canon pointe vers -Z,
 ## l'origine est à la poignée. Maillages et matériaux partagés entre toutes les instances.
 
-const GUNMETAL: Color = Color(0.11, 0.115, 0.13)
+const GUNMETAL: Color = Color(0.2, 0.21, 0.24)
 const BRASS: Color = Color(0.78, 0.58, 0.29)
-const GRIP: Color = Color(0.17, 0.10, 0.07)
+const GRIP: Color = Color(0.32, 0.17, 0.09)
 const BOTTLE_GLASS: Color = Color(0.20, 0.55, 0.38, 0.62)
 
 static var _materials: Dictionary = {}
@@ -86,7 +86,7 @@ static func _add_mesh(root: Node3D, part: String, mesh: Mesh, pos: Vector3, mat:
 
 
 static func _metal() -> Material:
-	return _material(&"metal", GUNMETAL, 0.85, 0.32)
+	return _material(&"metal", GUNMETAL, 0.45, 0.3)
 
 
 static func _brass() -> Material:
@@ -116,5 +116,9 @@ static func _material(key: StringName, color: Color, metallic: float, roughness:
 		mat.albedo_color = color
 		mat.metallic = metallic
 		mat.roughness = roughness
+		# Liseré de bord : la silhouette de l'arme reste lisible dans la pénombre.
+		mat.rim_enabled = true
+		mat.rim = 0.45
+		mat.rim_tint = 0.6
 		_materials[key] = mat
 	return _materials[key]

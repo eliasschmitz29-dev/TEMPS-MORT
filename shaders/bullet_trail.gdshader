@@ -7,9 +7,10 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never, blend_mix, world_vertex_coords;
 
-uniform vec3 head_color : source_color = vec3(1.0, 0.42, 0.10);
-uniform vec3 tail_color : source_color = vec3(1.0, 0.72, 0.35);
-uniform float width = 0.045;
+// DA V2 : cœur blanc incandescent, halo orange (valeurs > 1 : captées par la brillance).
+uniform vec3 head_color = vec3(3.2, 2.5, 1.7);
+uniform vec3 tail_color = vec3(2.2, 0.75, 0.18);
+uniform float width = 0.05;
 uniform float head_alpha : hint_range(0.0, 1.0) = 0.95;
 
 void vertex() {

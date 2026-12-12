@@ -16,6 +16,17 @@ const GREYBOX_SHADER: Shader = preload("res://shaders/greybox.gdshader")
 	set(value):
 		size = value.max(Vector3(0.01, 0.01, 0.01))
 		_rebuild()
+## Surface de la DA V2 (voir SurfaceLibrary). Vide : greybox de la V1 teinté par `tint`.
+@export_enum("greybox:", "concrete", "plaster", "wood_dark", "wood_panel", "brass", "marble", "stone_floor",
+	"wet_tile", "carpet", "metal_dark", "leather", "lamp", "bottles", "ceiling") var surface: String = "":
+	set(value):
+		surface = value
+		_rebuild()
+## Sans collision : décor purement visuel (moulures, lampes, rideaux…).
+@export var decorative: bool = false:
+	set(value):
+		decorative = value
+		_rebuild()
 ## Teinte du bloc (laisser la valeur par défaut pour le béton papier).
 @export var tint: Color = Color(0.87, 0.84, 0.79):
 	set(value):
@@ -46,7 +57,19 @@ func _rebuild() -> void:
 	var mesh := BoxMesh.new()
 	mesh.size = size
 	_mesh_instance.mesh = mesh
-	_mesh_instance.material_override = _material_for(tint)
+	if surface != "" and SurfaceLibrary.has_surface(surface):
+		_mesh_instance.material_override = SurfaceLibrary.material(surface)
+	else:
+		_mesh_instance.material_override = _material_for(tint)
+	# Les surfaces lumineuses ne projettent pas d'ombre (elles sont la lumière).
+	# Les décors minces (boiseries, cadres) non plus : autant d'appels de rendu économisés.
+	_mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if surface == "lamp" or decorative \
+		else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	if decorative:
+		_collision.shape = null
+		collision_layer = 0
+		return
+	collision_layer = 1
 	var shape := BoxShape3D.new()
 	shape.size = size
 	_collision.shape = shape

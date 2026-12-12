@@ -73,7 +73,7 @@ func burst(center: Vector3, push: Vector3, count: int, height: float = 1.7) -> v
 		_angle[k] = randf() * TAU
 		_life[k] = 0.0
 		_floor[k] = floor_y
-		_size[k] = randf_range(0.5, 1.35)
+		_size[k] = randf_range(0.8, 1.9)
 	multimesh.visible_instance_count = _count
 	_write_all()
 
